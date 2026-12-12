@@ -1,6 +1,6 @@
 /* ===== Lição: piano, partitura, controles ===== */
 #view-licao{height:calc(100vh - var(--header-h));height:calc(100dvh - var(--header-h))}
-.lesson{max-width:1060px;margin:0 auto;height:100%;display:flex;flex-direction:column;gap:10px;padding:12px 16px 12px}
+.lesson{max-width:1060px;margin:0 auto;height:100%;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px 16px 12px;overflow:hidden}
 .lesson-top{display:flex;align-items:center;gap:12px}
 .lesson-title{flex:1;min-width:0}
 .lesson-title small{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal)}
@@ -21,7 +21,7 @@
 .lesson-tip .icw{color:var(--blue);flex-shrink:0}
 .lesson-tip .icon-btn{margin-left:auto;color:#BFDCFF}
 
-.paper-wrap{flex:1;min-height:220px;position:relative}
+.paper-wrap{flex:1 1 auto;min-height:0;position:relative;overflow:hidden}
 .paper{
   position:absolute;inset:0;background:var(--paper);border-radius:16px;
   overflow-y:auto;overflow-x:hidden;
@@ -38,6 +38,7 @@
 .hl-play,.hl-play *{fill:var(--magenta-d)!important;stroke:var(--magenta-d)!important;opacity:1}
 
 .lesson-controls{
+  flex-shrink:0;
   display:flex;align-items:center;gap:8px;flex-wrap:wrap;
   background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;
 }
@@ -98,7 +99,7 @@
   background:#1B0E36;border:1px solid var(--line);padding:10px 10px 12px;
   flex-shrink:0;
 }
-.piano{position:relative;display:flex;height:165px;width:100%;user-select:none;-webkit-user-select:none;touch-action:none}
+.piano{position:relative;display:flex;height:clamp(110px,24vh,165px);width:100%;user-select:none;-webkit-user-select:none;touch-action:none}
 .key{border:none;cursor:pointer;position:relative;padding:0;-webkit-tap-highlight-color:transparent}
 .key.white{flex:1 1 0;background:linear-gradient(#FFFDF7,#F1E9DC);border:1px solid #C9BBA8;border-radius:0 0 8px 8px;
   margin:0 1px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08);z-index:1;display:flex;flex-direction:column;justify-content:flex-end;
@@ -128,3 +129,12 @@
 .float-xp{position:fixed;z-index:180;font-family:var(--font-disp);font-weight:800;font-size:17px;color:var(--gold);
   text-shadow:0 2px 8px rgba(0,0,0,.6);pointer-events:none;animation:floatUp .9s ease-out forwards}
 @keyframes floatUp{0%{opacity:0;transform:translate(-50%,6px) scale(.7)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-46px) scale(1)}}
+
+/* Telas baixas (tablet deitado): encolhe piano/controles, partitura rola por dentro */
+@media (max-height:760px){
+  .piano{height:clamp(96px,20vh,130px)}
+  .lesson{gap:7px;padding:8px 12px}
+  .lesson-tip{display:none}
+  .kbd-line{display:none}
+}
+.lesson-top,.lesson-progress,.instr-bar{flex-shrink:0}
