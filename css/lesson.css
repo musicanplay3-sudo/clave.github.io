@@ -138,3 +138,15 @@
   .kbd-line{display:none}
 }
 .lesson-top,.lesson-progress,.instr-bar{flex-shrink:0}
+
+/* Teclado sempre embaixo, em qualquer dispositivo; partitura ocupa o resto e rola */
+.lesson{position:relative;padding-bottom:calc(clamp(110px,24vh,165px) + 34px)}
+.piano-scroll{
+  position:absolute;left:16px;right:16px;bottom:10px;z-index:50;
+  margin:0 auto;max-width:1028px;
+}
+.kbd-line{display:none !important}
+@media (max-height:760px){
+  .lesson{padding-bottom:calc(clamp(96px,20vh,130px) + 30px)}
+  .piano-scroll{left:12px;right:12px;bottom:8px}
+}
