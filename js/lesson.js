@@ -1,12 +1,12 @@
 // ===== Lição: init, renderSheet, piano, evaluate =====
 // Depende de: state.js, songs.js, audio.js, ui.js, icons.js, config.js
 
-import { S, save, addXp, salvarProgressoMusica, todayStr, daysBetween, withStatus } from './state.js?v=20261212k';
-import { extractNotes, getTempo, abcSoPartitura } from './songs.js?v=20261212k';
-import { instNote, sfxWrong, sfxFanfare, sfxFail, startPlayback, stopPlayback, PB, MET, metStop, metStart } from './audio.js?v=20261212k';
-import { openModal, closeModal, toast, esc, confettiBurst } from './ui.js?v=20261212k';
-import { I, mascotSVG } from './icons.js?v=20261212k';
-import { DIFF_LABEL } from './config.js?v=20261212k';
+import { S, save, addXp, salvarProgressoMusica, todayStr, daysBetween, withStatus } from './state.js?v=20261212l';
+import { extractNotes, getTempo, abcSoPartitura } from './songs.js?v=20261212l';
+import { instNote, sfxWrong, sfxFanfare, sfxFail, startPlayback, stopPlayback, PB, MET, metStop, metStart } from './audio.js?v=20261212l';
+import { openModal, closeModal, toast, esc, confettiBurst } from './ui.js?v=20261212l';
+import { I, mascotSVG } from './icons.js?v=20261212l';
+import { DIFF_LABEL } from './config.js?v=20261212l';
 
 export let L = null;
 let hintTimer = 0;
@@ -220,9 +220,10 @@ export function applyPracticeHighlight(){
   // o destaque atual vence o "já tocada", que vence nenhum destaque.
   const best = new Map();
   L.targets.forEach((t,i) => {
+    const vaiRepetir = L.targets.some((u,j) => j > i && u.elems.some(e => t.elems.includes(e)));
     const cls = i === L.index && !L.finished ? (t.repetida ? 'hl-current hl-repetida' : 'hl-current')
-      : (i < L.index ? 'hl-done' : (t.repetida ? 'hl-repetida-base' : ''));
-    const rank = cls.includes('hl-current') ? 3 : cls === 'hl-done' ? 2 : cls ? 1 : 0;
+      : (i < L.index ? (vaiRepetir ? 'hl-repetida-base' : 'hl-done') : '');
+    const rank = cls.includes('hl-current') ? 3 : cls === 'hl-repetida-base' ? 2 : cls === 'hl-done' ? 1 : 0;
     t.elems.forEach(e => { if(!best.has(e) || best.get(e).rank < rank) best.set(e, { cls, rank }); });
   });
   best.forEach(({ cls }, e) => { e.classList.remove('hl-done', 'hl-current', 'hl-repetida', 'hl-repetida-base'); if(cls) cls.split(' ').forEach(c => e.classList.add(c)); });
