@@ -159,3 +159,6 @@
 }
 .paper-wrap{flex:1 1 0;min-height:0}
 @media (max-height:760px){.lesson{padding-bottom:8px !important}}
+
+#confetti{position:fixed;inset:0;z-index:300;pointer-events:none;display:none}
+.paper{scroll-behavior:smooth}
