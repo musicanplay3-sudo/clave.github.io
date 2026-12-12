@@ -1,11 +1,11 @@
 // ===== Autenticação, conta, aluno, Pro =====
 // Depende de: state.js, firebase.js, ui.js, icons.js, config.js
 
-import { S, save, isPro, applyPlanClasses, todayStr } from './state.js?v=20261212h';
-import { DB, dbLoad, dbSave, scheduleDbSave } from './firebase.js?v=20261212h';
-import { openModal, closeModal, toast, esc } from './ui.js?v=20261212h';
-import { I } from './icons.js?v=20261212h';
-import { IS_PRO_KEY, PIX_KEY } from './config.js?v=20261212h';
+import { S, save, isPro, applyPlanClasses, todayStr } from './state.js?v=20261212i';
+import { DB, dbLoad, dbSave, scheduleDbSave } from './firebase.js?v=20261212i';
+import { openModal, closeModal, toast, esc } from './ui.js?v=20261212i';
+import { I } from './icons.js?v=20261212i';
+import { IS_PRO_KEY, PIX_KEY } from './config.js?v=20261212i';
 
 export function contaAtual(){ return S.conta && DB.contasGlobais[S.conta] ? DB.contasGlobais[S.conta] : null; }
 export function alunoSessao(){ return S.alunoSessao && DB.alunos[S.alunoSessao] ? DB.alunos[S.alunoSessao] : null; }

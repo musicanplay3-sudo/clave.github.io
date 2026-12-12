@@ -1,9 +1,9 @@
 // ===== Trilha: mundos, render, sidebar =====
-import { S, save, withStatus, todayStr } from './state.js?v=20261212h';
-import { DB } from './firebase.js?v=20261212h';
-import { esc, toast } from './ui.js?v=20261212h';
-import { I, mascotSVG } from './icons.js?v=20261212h';
-import { TIPS, DIFF_LABEL } from './config.js?v=20261212h';
+import { S, save, withStatus, todayStr } from './state.js?v=20261212i';
+import { DB } from './firebase.js?v=20261212i';
+import { esc, toast } from './ui.js?v=20261212i';
+import { I, mascotSVG } from './icons.js?v=20261212i';
+import { TIPS, DIFF_LABEL } from './config.js?v=20261212i';
 
 export const WORLDS = [
   { id:'forest',  name:'Floresta Encantada', desc:'Sons suaves entre árvores e cogumelos', emblem:'🌲', cls:'w-forest',  range:[1,1] },
