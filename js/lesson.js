@@ -5,7 +5,7 @@ import { S, save, addXp, salvarProgressoMusica, todayStr } from './state.js';
 import { extractNotes, getTempo, abcSoPartitura } from './songs.js';
 import { instNote, sfxWrong, sfxFanfare, sfxFail, startPlayback, stopPlayback, PB, MET, metStop, metStart } from './audio.js';
 import { openModal, closeModal, toast, esc, confettiBurst } from './ui.js';
-import { I } from './icons.js';
+import { I, mascotSVG } from './icons.js';
 import { DIFF_LABEL } from './config.js';
 
 export let L = null;
@@ -123,9 +123,9 @@ export function renderSheet(){
   let tunes = null;
   try{
     tunes = ABCJS.renderAbc(paper, abcSoPartitura(L.song.abc), {
-      staffwidth: w, scale: 1.15, add_classes: true,
+      staffwidth: w, scale: 0.95, add_classes: true,
       paddingtop: 8, paddingbottom: 24, paddingleft: 4, paddingright: 4,
-      wrap: { minSpacing: 1.9, maxSpacing: 2.8, preferredMeasuresPerLine: 4 }
+      wrap: { minSpacing: 1.6, maxSpacing: 2.4, preferredMeasuresPerLine: 6 }
     });
   }catch(err){
     paper.innerHTML = '<div class="paper-error">Erro: ' + esc(err.message) + '</div>';
@@ -360,7 +360,7 @@ export function finishLesson(){
     + '<div class="stat"><b>×' + maxCombo + '</b><span>Combo</span></div>'
     + '<div class="stat"><b>' + fmtTime(secs) + '</b><span>Tempo</span></div></div>';
   openModal(
-    '<div class="mascot-wrap mascot">' + window.mascotSVG('win') + '</div>'
+    '<div class="mascot-wrap mascot">' + mascotSVG('win') + '</div>'
     + '<h3 class="modal-title">' + (next ? 'Música concluída!' : 'Trilha completa! 🏆') + '</h3>'
     + '<p class="modal-sub">' + esc(song.title) + '</p>'
     + '<div class="stars-row">' + [0,1,2].map(i =>
