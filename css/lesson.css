@@ -150,3 +150,12 @@
   .lesson{padding-bottom:calc(clamp(96px,20vh,130px) + 30px)}
   .piano-scroll{left:12px;right:12px;bottom:8px}
 }
+
+/* Correção definitiva: teclado no fluxo, sempre embaixo, nunca sobre a partitura */
+.lesson{padding-bottom:12px !important}
+.piano-scroll{
+  position:static !important;left:auto;right:auto;bottom:auto;
+  flex-shrink:0;margin-top:auto;width:100%;
+}
+.paper-wrap{flex:1 1 0;min-height:0}
+@media (max-height:760px){.lesson{padding-bottom:8px !important}}
