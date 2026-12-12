@@ -205,7 +205,8 @@ function abrirBoasVindas(){
     + '<h3 class="modal-title">Bem-vindo ao Clave!</h3>'
     + '<p class="modal-sub">Aprenda música tocando. 🎹<br>Como você quer entrar?</p>'
     + '<div class="modal-actions-col" style="margin-top:18px">'
-    + '<button class="btn green big" id="bemCriar">' + I.plus + ' Criar conta grátis</button>'
+    + '<button class="btn green big" id="bemEntrar">' + I.user + ' Entrar</button>'
+    + '<button class="btn blue big" id="bemCriar">' + I.plus + ' Criar conta grátis</button>'
     + '<button class="btn blue big" id="bemTurma">' + I.trophy + ' Entrar com turma</button>'
     + '<button class="btn ghost" id="bemVisitante">Continuar como visitante</button>'
     + '</div>'
@@ -214,6 +215,7 @@ function abrirBoasVindas(){
     +   '<div id="welcomeChangelog" class="changelog"></div>'
     + '</div>'
   );
+  document.getElementById('bemEntrar').onclick = () => { closeModal(true); if(window.abrirLoginConta) window.abrirLoginConta(); };
   document.getElementById('bemCriar').onclick = () => { closeModal(true); if(window.abrirLoginConta) window.abrirLoginConta(); };
   document.getElementById('bemTurma').onclick = () => { closeModal(true); if(window.abrirLoginTurma) window.abrirLoginTurma(); };
   document.getElementById('bemVisitante').onclick = () => { closeModal(true); };
