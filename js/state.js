@@ -1,5 +1,5 @@
 // ===== Estado global do app =====
-import { LS, DEF, IS_PRO_KEY } from './config.js?v=20261212h';
+import { LS, DEF, IS_PRO_KEY } from './config.js?v=20261212i';
 
 export function load(){
   try{

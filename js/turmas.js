@@ -1,8 +1,8 @@
 // ===== Turmas e alunos (professor Pro) =====
-import { S, save, todayStr, isPro } from './state.js?v=20261212h';
-import { DB, dbSave, carregarUso } from './firebase.js?v=20261212h';
-import { openModal, closeModal, toast, esc } from './ui.js?v=20261212h';
-import { I } from './icons.js?v=20261212h';
+import { S, save, todayStr, isPro } from './state.js?v=20261212i';
+import { DB, dbSave, carregarUso } from './firebase.js?v=20261212i';
+import { openModal, closeModal, toast, esc } from './ui.js?v=20261212i';
+import { I } from './icons.js?v=20261212i';
 
 function gerarCodigoTurma(){
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -14,6 +14,9 @@ const slug = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u03
 
 
 function painelUsoHtml(){
+  const c = window.contaAtual ? contaAtual() : null;
+  const donos = ['albertinosesc@gmail.com','albertinosesc2025@gmail.com','albertinofilho@sescbahia.com.br'];
+  if(!c || !donos.includes(String(c.email||'').toLowerCase())) return '';
   const disp = Object.values((DB.uso && DB.uso.dispositivos) || {});
   const agora = Date.now(), dia = 24*60*60*1000;
   const hoje = disp.filter(d => agora - (d.ultimo||0) < dia).length;

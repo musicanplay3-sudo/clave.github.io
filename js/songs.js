@@ -1,9 +1,9 @@
 // ===== Músicas: SEEDS, loadRemoteSongs, metaCache, pitch, extractNotes =====
 // Depende de: state.js (S, save), ui.js (toast)
 
-import { S, save } from './state.js?v=20261212h';
-import { toast } from './ui.js?v=20261212h';
-import { MUSIC_DIR } from './config.js?v=20261212h';
+import { S, save } from './state.js?v=20261212i';
+import { toast } from './ui.js?v=20261212i';
+import { MUSIC_DIR } from './config.js?v=20261212i';
 
 export const SEEDS = [];
 
@@ -116,6 +116,7 @@ export function extractNotes(tune){
       if(nota) keyAcc[nota] = a.acc === 'sharp' ? 1 : a.acc === 'flat' ? -1 : 0;
     });
     const barAcc = {};
+    let tiePending = false;
     expandRepeats(voice).forEach(el => {
       if(el.el_type === 'bar'){ Object.keys(barAcc).forEach(k => delete barAcc[k]); return; }
       if(el.el_type !== 'note'){ beat += el.duration || 0; return; }
@@ -135,9 +136,10 @@ export function extractNotes(tune){
         // Ligadura de prolongamento: no ABCJS quem marca é a nota (pitch):
         // startTie na primeira, endTie na continuação. A continuação não é
         // novo alvo; ligadura de expressão (slur) conta todas as notas.
-        const tied = el.pitches.some(p => p && p.endTie);
+        const tied = tiePending || el.endTie || el.pitches.some(p => p && (p.endTie || (p.abselem && p.abselem.endTie)));
         const isTarget = midi != null && !tied;
         events.push({ midi, dur, start: beat, elems, target: isTarget });
+        tiePending = !!(el.startTie || el.pitches.some(p => p && (p.startTie || (p.abselem && p.abselem.startTie))));
       } else {
         events.push({ midi: null, dur, start: beat, elems: [], target: false });
       }
