@@ -35,7 +35,7 @@
 .hl-done,.hl-done *{fill:var(--green-d)!important;stroke:var(--green-d)!important;opacity:.45}
 .hl-current,.hl-current *{fill:var(--blue-d)!important;stroke:var(--blue-d)!important}
 .hl-current{filter:drop-shadow(0 0 5px rgba(44,127,214,.65))}
-.hl-repetida-base,.hl-repetida-base *{fill:#B39DDB!important;stroke:#B39DDB!important;opacity:.75}
+.hl-repetida-base,.hl-repetida-base *{fill:#9575CD!important;stroke:#9575CD!important;opacity:1}
 .hl-repetida,.hl-repetida *{fill:#7E57C2!important;stroke:#7E57C2!important}
 .hl-repetida{filter:drop-shadow(0 0 5px rgba(126,87,194,.7))}
 .hl-play,.hl-play *{fill:var(--magenta-d)!important;stroke:var(--magenta-d)!important;opacity:1}
