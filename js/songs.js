@@ -141,21 +141,21 @@ export async function loadRemoteSongs(){
     if(!res.ok) throw new Error('manifest ' + res.status);
     const man = await res.json();
     const list = Array.isArray(man.songs) ? man.songs : (Array.isArray(man) ? man : []);
-    let idx = 0, added = 0;
-    for(const item of list){
+    // Busca todas em paralelo (antes era uma por vez: 75 idas ao servidor)
+    const resultados = await Promise.all(list.map(async (item, idx) => {
       const file = typeof item === 'string' ? item : item.file;
-      if(!file) continue;
+      if(!file) return null;
       const diff = typeof item === 'object' && item.difficulty ? +item.difficulty : 1;
       const id = 'r' + slug(file.replace(/\.abc$/i, ''));
-      if(SEEDS.some(s => s.id === id)) continue;
+      if(SEEDS.some(s => s.id === id)) return null;
       try{
-        const r = await fetch(absUrl(MUSIC_DIR + file), { cache: 'no-cache' });
-        if(!r.ok) continue;
+        const r = await fetch(absUrl(MUSIC_DIR + file));
+        if(!r.ok) return null;
         const abc = await r.text();
-        if(!abc.trim()) continue;
+        if(!abc.trim()) return null;
         const tM = abc.match(/^T:\s*(.+)$/m), cM = abc.match(/^C:\s*(.+)$/m);
-        SEEDS.push({
-          id, seed: true, order: 1000 + idx++,
+        return { idx, item, id, song: {
+          id, seed: true, order: 1000 + idx,
           difficulty: Math.min(5, Math.max(1, diff || 1)),
           title: (typeof item === 'object' && item.title) || (tM ? tM[1].trim() : '') || file.replace(/\.abc$/i, ''),
           composer: (typeof item === 'object' && item.composer !== undefined)
@@ -165,17 +165,22 @@ export async function loadRemoteSongs(){
           linha: (typeof item === 'object' && item.linha) || parseInt(file, 10) || null,
           modalidade: (typeof item === 'object' && item.modalidade) || null,
           dificuldadeAbc: (typeof item === 'object' && item.dificuldadeAbc != null) ? item.dificuldadeAbc : null
-        });
-        if(typeof item === 'object' && item.defaultRange && item.defaultRange.from && item.defaultRange.to){
-          const dr = item.defaultRange;
-          if(!S.ranges) S.ranges = {};
-          const atual = S.ranges[id];
-          const manifestMudou = !atual || atual.from !== dr.from || atual.to !== dr.to;
-          if(manifestMudou && !(atual && atual._custom)){ S.ranges[id] = { from: dr.from, to: dr.to, _fromManifest: true }; save(); }
-        }
-        added++;
-      }catch(e){}
-    }
+        }};
+      }catch(e){ return null; }
+    }));
+    let added = 0;
+    resultados.filter(Boolean).sort((a,b) => a.idx - b.idx).forEach(({ item, id, song }) => {
+      SEEDS.push(song);
+      if(typeof item === 'object' && item.defaultRange && item.defaultRange.from && item.defaultRange.to){
+        const dr = item.defaultRange;
+        if(!S.ranges) S.ranges = {};
+        const atual = S.ranges[id];
+        const manifestMudou = !atual || atual.from !== dr.from || atual.to !== dr.to;
+        if(manifestMudou && !(atual && atual._custom)){ S.ranges[id] = { from: dr.from, to: dr.to, _fromManifest: true }; }
+      }
+      added++;
+    });
+    if(added) save();
     if(added){
       metaCache.clear();
       try{ localStorage.setItem(CACHE_KEY, JSON.stringify({ songs: SEEDS, savedAt: Date.now() })); }catch(e){}
