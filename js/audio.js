@@ -1,7 +1,7 @@
 // ===== Web Audio, playback, metrônomo =====
 // Depende de: state.js (S)
-import { I } from './icons.js?v=20261212d';
-import { S } from './state.js?v=20261212d';
+import { I } from './icons.js?v=20261212e';
+import { S } from './state.js?v=20261212e';
 
 export let AC = null;
 export let master = null;

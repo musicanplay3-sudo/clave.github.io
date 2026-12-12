@@ -1,9 +1,9 @@
 // ===== Músicas: SEEDS, loadRemoteSongs, metaCache, pitch, extractNotes =====
 // Depende de: state.js (S, save), ui.js (toast)
 
-import { S, save } from './state.js?v=20261212d';
-import { toast } from './ui.js?v=20261212d';
-import { MUSIC_DIR } from './config.js?v=20261212d';
+import { S, save } from './state.js?v=20261212e';
+import { toast } from './ui.js?v=20261212e';
+import { MUSIC_DIR } from './config.js?v=20261212e';
 
 export const SEEDS = [];
 
