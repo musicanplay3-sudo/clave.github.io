@@ -1,12 +1,12 @@
 // ===== Lição: init, renderSheet, piano, evaluate =====
 // Depende de: state.js, songs.js, audio.js, ui.js, icons.js, config.js
 
-import { S, save, addXp, salvarProgressoMusica, todayStr, daysBetween, withStatus } from './state.js?v=20261212j';
-import { extractNotes, getTempo, abcSoPartitura } from './songs.js?v=20261212j';
-import { instNote, sfxWrong, sfxFanfare, sfxFail, startPlayback, stopPlayback, PB, MET, metStop, metStart } from './audio.js?v=20261212j';
-import { openModal, closeModal, toast, esc, confettiBurst } from './ui.js?v=20261212j';
-import { I, mascotSVG } from './icons.js?v=20261212j';
-import { DIFF_LABEL } from './config.js?v=20261212j';
+import { S, save, addXp, salvarProgressoMusica, todayStr, daysBetween, withStatus } from './state.js?v=20261212k';
+import { extractNotes, getTempo, abcSoPartitura } from './songs.js?v=20261212k';
+import { instNote, sfxWrong, sfxFanfare, sfxFail, startPlayback, stopPlayback, PB, MET, metStop, metStart } from './audio.js?v=20261212k';
+import { openModal, closeModal, toast, esc, confettiBurst } from './ui.js?v=20261212k';
+import { I, mascotSVG } from './icons.js?v=20261212k';
+import { DIFF_LABEL } from './config.js?v=20261212k';
 
 export let L = null;
 let hintTimer = 0;
@@ -102,7 +102,8 @@ export function buildPianoFromRange(song){
   if(!(r && r._custom) && L && L.targets && L.targets.length){
     const ms = L.targets.map(t => t.midi);
     const mn = Math.min(...ms), mx = Math.max(...ms);
-    a = isBlack(mn) ? mn - 1 : mn;
+    const doAbaixo = mn - (mn % 12); // Dó da oitava da nota mais grave
+    a = mx <= doAbaixo + 12 ? doAbaixo : (isBlack(mn) ? mn - 1 : mn);
     b = Math.max(a + 12, mx);
     if(isBlack(b)) b += 1;
   } else {
@@ -219,11 +220,12 @@ export function applyPracticeHighlight(){
   // o destaque atual vence o "já tocada", que vence nenhum destaque.
   const best = new Map();
   L.targets.forEach((t,i) => {
-    const cls = i === L.index && !L.finished ? 'hl-current' : (i < L.index ? 'hl-done' : '');
-    const rank = cls === 'hl-current' ? 2 : cls === 'hl-done' ? 1 : 0;
+    const cls = i === L.index && !L.finished ? (t.repetida ? 'hl-current hl-repetida' : 'hl-current')
+      : (i < L.index ? 'hl-done' : (t.repetida ? 'hl-repetida-base' : ''));
+    const rank = cls.includes('hl-current') ? 3 : cls === 'hl-done' ? 2 : cls ? 1 : 0;
     t.elems.forEach(e => { if(!best.has(e) || best.get(e).rank < rank) best.set(e, { cls, rank }); });
   });
-  best.forEach(({ cls }, e) => { e.classList.remove('hl-done', 'hl-current'); if(cls) e.classList.add(cls); });
+  best.forEach(({ cls }, e) => { e.classList.remove('hl-done', 'hl-current', 'hl-repetida', 'hl-repetida-base'); if(cls) cls.split(' ').forEach(c => e.classList.add(c)); });
   L.keys.forEach(k => k.classList.remove('expect'));
   const t = L.targets[L.index];
   if(t && !L.finished){

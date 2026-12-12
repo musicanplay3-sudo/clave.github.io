@@ -1,9 +1,9 @@
 // ===== Músicas: SEEDS, loadRemoteSongs, metaCache, pitch, extractNotes =====
 // Depende de: state.js (S, save), ui.js (toast)
 
-import { S, save } from './state.js?v=20261212j';
-import { toast } from './ui.js?v=20261212j';
-import { MUSIC_DIR } from './config.js?v=20261212j';
+import { S, save } from './state.js?v=20261212k';
+import { toast } from './ui.js?v=20261212k';
+import { MUSIC_DIR } from './config.js?v=20261212k';
 
 export const SEEDS = [];
 
@@ -117,7 +117,9 @@ export function extractNotes(tune){
     });
     const barAcc = {};
     let tiePending = false;
+    const vistos = new Set();
     expandRepeats(voice).forEach(el => {
+      const repetida = vistos.has(el); vistos.add(el);
       if(el.el_type === 'bar'){ Object.keys(barAcc).forEach(k => delete barAcc[k]); return; }
       if(el.el_type !== 'note'){ beat += el.duration || 0; return; }
       const dur = el.duration || 0.25;
@@ -138,7 +140,7 @@ export function extractNotes(tune){
         // novo alvo; ligadura de expressão (slur) conta todas as notas.
         const tied = tiePending || el.endTie || el.pitches.some(p => p && (p.endTie || (p.abselem && p.abselem.endTie)));
         const isTarget = midi != null && !tied;
-        events.push({ midi, dur, start: beat, elems, target: isTarget, tied: !!tied });
+        events.push({ midi, dur, start: beat, elems, target: isTarget, tied: !!tied, repetida });
         tiePending = !!(el.startTie || el.pitches.some(p => p && (p.startTie || (p.abselem && p.abselem.startTie))));
       } else {
         events.push({ midi: null, dur, start: beat, elems: [], target: false });
