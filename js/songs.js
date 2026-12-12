@@ -122,7 +122,7 @@ let remoteLoaded = false;
 export async function loadRemoteSongs(){
   if(remoteLoaded) return;
   remoteLoaded = true;
-  const CACHE_KEY = 'clave.songsCache.v6';
+  const CACHE_KEY = 'clave.songsCache.v7';
   const CACHE_TTL_MS = 1000 * 60 * 60 * 12;
   try{
     const raw = localStorage.getItem(CACHE_KEY);
