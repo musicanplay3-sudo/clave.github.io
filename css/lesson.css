@@ -173,3 +173,16 @@
 .piano{height:clamp(92px,18vh,128px) !important}
 .paper{padding:12px 14px 16px}
 @media (max-height:760px){.piano{height:clamp(84px,16vh,108px) !important}}
+
+/* Tablet deitado (horizontal): tudo compacto, partitura com 2 pentagramas */
+@media (orientation:landscape) and (max-height:900px){
+  body.in-lesson #topbar{display:none}
+  #view-licao{height:100dvh}
+  .lesson{gap:4px;padding:6px 12px}
+  .lesson-top{gap:8px}
+  .lesson-title h2{font-size:15px}
+  .lesson-progress{gap:8px}
+  .lesson-controls{padding:4px 8px}
+  .piano{height:clamp(84px,17vh,112px) !important}
+  .paper{padding:10px 14px 12px}
+}
