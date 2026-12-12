@@ -1,9 +1,9 @@
 // ===== Músicas: SEEDS, loadRemoteSongs, metaCache, pitch, extractNotes =====
 // Depende de: state.js (S, save), ui.js (toast)
 
-import { S, save } from './state.js?v=20261212e';
-import { toast } from './ui.js?v=20261212e';
-import { MUSIC_DIR } from './config.js?v=20261212e';
+import { S, save } from './state.js?v=20261212f';
+import { toast } from './ui.js?v=20261212f';
+import { MUSIC_DIR } from './config.js?v=20261212f';
 
 export const SEEDS = [];
 
@@ -22,7 +22,7 @@ export const metaCache = new Map();
 
 const DIATONIC_SEMITONES = [0,2,4,5,7,9,11];
 
-export function pitchToMidi(p){
+export function pitchToMidi(p, keyAcc){
   if(!p) return null;
   if(typeof p.midiPitch === 'number' && p.midiPitch >= 0 && p.midiPitch <= 127) return p.midiPitch;
   if(typeof p.pitch === 'number' && p.pitch >= 12 && p.pitch <= 127) return p.pitch;
@@ -33,6 +33,8 @@ export function pitchToMidi(p){
     if(!nameHasAcc){
       if(p.accidental === 'sharp' || p.accidental === 1) acc = 1;
       else if(p.accidental === 'flat' || p.accidental === -1) acc = -1;
+      else if(p.accidental === 'natural' || p.accidental === 0) acc = 0;
+      else if(keyAcc) acc = keyAcc['CDEFGAB'[diat]] || 0; // armadura (ex.: Lá maior = F#, C#, G#)
     }
     return (octv + 1) * 12 + DIATONIC_SEMITONES[diat] + acc;
   }
@@ -58,12 +60,31 @@ export function extractNotes(tune){
     const st = line.staff[0];
     const voice = st && st.voices && st.voices[0];
     if(!voice) return;
+    const keyAcc = {};
+    const accs = (st.key && st.key.accidentals) || [];
+    accs.forEach(a => {
+      const nota = String(a.note || '').toUpperCase();
+      if(nota) keyAcc[nota] = a.acc === 'sharp' ? 1 : a.acc === 'flat' ? -1 : 0;
+    });
+    const barAcc = {};
     let tiePending = false;
     voice.forEach(el => {
+      if(el.el_type === 'bar'){ Object.keys(barAcc).forEach(k => delete barAcc[k]); return; }
       if(el.el_type !== 'note'){ beat += el.duration || 0; return; }
       const dur = el.duration || 0.25;
       if(el.pitches && el.pitches.length){
-        const midis = el.pitches.map(pitchToMidi).filter(v => v != null);
+        const midis = el.pitches.map(p => {
+          const diat = ((p.verticalPos % 7) + 7) % 7;
+          const letra = 'CDEFGAB'[diat];
+          const chave = letra + ':' + p.verticalPos;
+          let acc;
+          if(p.accidental === 'sharp' || p.accidental === 1) acc = 1;
+          else if(p.accidental === 'flat' || p.accidental === -1) acc = -1;
+          else if(p.accidental === 'natural' || p.accidental === 0) acc = 0;
+          if(acc !== undefined) barAcc[chave] = acc;
+          const efetivo = acc !== undefined ? acc : (chave in barAcc ? barAcc[chave] : (keyAcc[letra] || 0));
+          return pitchToMidi(p, { [letra]: efetivo });
+        }).filter(v => v != null);
         const midi = midis.length ? Math.max(...midis) : null;
         const elems = ((el.abselem && el.abselem.elemset) || []).flat().filter(e => e && e.classList);
         // Se a nota está ligada da anterior, não conta como novo alvo
