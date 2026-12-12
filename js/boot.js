@@ -1,19 +1,19 @@
 // ===== Boot — ponto de entrada =====
-import { S, save, touchToday, applyPlanClasses, effStreak, withStatus } from './state.js';
-import { DB, dbLoad } from './firebase.js';
-import { loadRemoteSongs } from './songs.js';
-import { updateSoundBtn, metSetButton, updatePlayUI } from './audio.js';
-import { injectIcons, mascotSVG, I } from './icons.js';
-import { renderTrilha, renderSidebar, worldOf } from './trilha.js';
-import { renderBiblioteca, abrirPreview } from './biblioteca.js';
-import { renderVideos } from './videos.js';
-import { renderTurmas } from './turmas.js';
-import { renderLoja } from './loja.js';
-import { route } from './router.js';
-import { wire } from './wire.js';
-import { openModal, closeModal, toast, esc } from './ui.js';
-import { initLesson } from './lesson.js';
-import { abrirModalConta, abrirModalPro, abrirLoginConta, abrirLoginTurma } from './auth.js';
+import { S, save, touchToday, applyPlanClasses, effStreak, withStatus } from './state.js?v=20261212d';
+import { DB, dbLoad } from './firebase.js?v=20261212d';
+import { loadRemoteSongs } from './songs.js?v=20261212d';
+import { updateSoundBtn, metSetButton, updatePlayUI } from './audio.js?v=20261212d';
+import { injectIcons, mascotSVG, I } from './icons.js?v=20261212d';
+import { renderTrilha, renderSidebar, worldOf } from './trilha.js?v=20261212d';
+import { renderBiblioteca, abrirPreview } from './biblioteca.js?v=20261212d';
+import { renderVideos } from './videos.js?v=20261212d';
+import { renderTurmas } from './turmas.js?v=20261212d';
+import { renderLoja } from './loja.js?v=20261212d';
+import { route } from './router.js?v=20261212d';
+import { wire } from './wire.js?v=20261212d';
+import { openModal, closeModal, toast, esc } from './ui.js?v=20261212d';
+import { initLesson } from './lesson.js?v=20261212d';
+import { abrirModalConta, abrirModalPro, abrirLoginConta, abrirLoginTurma } from './auth.js?v=20261212d';
 
 // Silencia aviso de AudioContext
 (function(){
@@ -183,7 +183,7 @@ async function renderChangelog(host){
   if(!host) return;
   host.innerHTML = '<div style="color:var(--ink3);font-size:13px;font-weight:700">Carregando…</div>';
   try{
-    const { CHANGELOG_URL } = await import('./config.js');
+    const { CHANGELOG_URL } = await import('./config.js?v=20261212d');
     const res = await fetch(CHANGELOG_URL, { cache: 'no-cache' });
     if(!res.ok) throw new Error('HTTP ' + res.status);
     const txt = await res.text();

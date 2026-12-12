@@ -1,9 +1,9 @@
 // ===== Loja: compras, PIX, para turma =====
-import { S, save, todayStr } from './state.js';
-import { DB, dbLoad, dbSave, scheduleDbSave } from './firebase.js';
-import { openModal, closeModal, toast, esc } from './ui.js';
-import { I } from './icons.js';
-import { PIX_KEY } from './config.js';
+import { S, save, todayStr } from './state.js?v=20261212d';
+import { DB, dbLoad, dbSave, scheduleDbSave } from './firebase.js?v=20261212d';
+import { openModal, closeModal, toast, esc } from './ui.js?v=20261212d';
+import { I } from './icons.js?v=20261212d';
+import { PIX_KEY } from './config.js?v=20261212d';
 
 export const LOJA = [
   { id:'loja-parabens',   title:'Parabéns pra Você', composer:'Tradicional', preco: 1.99,
