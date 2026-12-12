@@ -1,12 +1,12 @@
 // ===== Lição: init, renderSheet, piano, evaluate =====
 // Depende de: state.js, songs.js, audio.js, ui.js, icons.js, config.js
 
-import { S, save, addXp, salvarProgressoMusica, todayStr, daysBetween, withStatus } from './state.js?v=20261212f';
-import { extractNotes, getTempo, abcSoPartitura } from './songs.js?v=20261212f';
-import { instNote, sfxWrong, sfxFanfare, sfxFail, startPlayback, stopPlayback, PB, MET, metStop, metStart } from './audio.js?v=20261212f';
-import { openModal, closeModal, toast, esc, confettiBurst } from './ui.js?v=20261212f';
-import { I, mascotSVG } from './icons.js?v=20261212f';
-import { DIFF_LABEL } from './config.js?v=20261212f';
+import { S, save, addXp, salvarProgressoMusica, todayStr, daysBetween, withStatus } from './state.js?v=20261212g';
+import { extractNotes, getTempo, abcSoPartitura } from './songs.js?v=20261212g';
+import { instNote, sfxWrong, sfxFanfare, sfxFail, startPlayback, stopPlayback, PB, MET, metStop, metStart } from './audio.js?v=20261212g';
+import { openModal, closeModal, toast, esc, confettiBurst } from './ui.js?v=20261212g';
+import { I, mascotSVG } from './icons.js?v=20261212g';
+import { DIFF_LABEL } from './config.js?v=20261212g';
 
 export let L = null;
 let hintTimer = 0;
@@ -215,10 +215,15 @@ function baseHint(){ return S.settings.assist ? 'Toque' : 'Leia a partitura 🎼
 
 export function applyPracticeHighlight(){
   if(!L) return;
+  // Com repetições, a mesma nota escrita aparece mais de uma vez nos alvos:
+  // o destaque atual vence o "já tocada", que vence nenhum destaque.
+  const best = new Map();
   L.targets.forEach((t,i) => {
-    const cls = i < L.index ? 'hl-done' : (i === L.index && !L.finished ? 'hl-current' : '');
-    t.elems.forEach(e => { e.classList.remove('hl-done', 'hl-current'); if(cls) e.classList.add(cls); });
+    const cls = i === L.index && !L.finished ? 'hl-current' : (i < L.index ? 'hl-done' : '');
+    const rank = cls === 'hl-current' ? 2 : cls === 'hl-done' ? 1 : 0;
+    t.elems.forEach(e => { if(!best.has(e) || best.get(e).rank < rank) best.set(e, { cls, rank }); });
   });
+  best.forEach(({ cls }, e) => { e.classList.remove('hl-done', 'hl-current'); if(cls) e.classList.add(cls); });
   L.keys.forEach(k => k.classList.remove('expect'));
   const t = L.targets[L.index];
   if(t && !L.finished){

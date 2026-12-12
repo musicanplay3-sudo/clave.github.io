@@ -1,9 +1,9 @@
 // ===== Músicas: SEEDS, loadRemoteSongs, metaCache, pitch, extractNotes =====
 // Depende de: state.js (S, save), ui.js (toast)
 
-import { S, save } from './state.js?v=20261212f';
-import { toast } from './ui.js?v=20261212f';
-import { MUSIC_DIR } from './config.js?v=20261212f';
+import { S, save } from './state.js?v=20261212g';
+import { toast } from './ui.js?v=20261212g';
+import { MUSIC_DIR } from './config.js?v=20261212g';
 
 export const SEEDS = [];
 
@@ -22,20 +22,22 @@ export const metaCache = new Map();
 
 const DIATONIC_SEMITONES = [0,2,4,5,7,9,11];
 
+const ACC_VALUES = { sharp: 1, flat: -1, natural: 0, dblsharp: 2, dblflat: -2, quartersharp: 0.25, quarterflat: -0.25 };
+export function accidentalValue(a){
+  if(typeof a === 'number') return a;
+  return Object.prototype.hasOwnProperty.call(ACC_VALUES, a) ? ACC_VALUES[a] : undefined;
+}
+
 export function pitchToMidi(p, keyAcc){
   if(!p) return null;
-  if(typeof p.midiPitch === 'number' && p.midiPitch >= 0 && p.midiPitch <= 127) return p.midiPitch;
-  if(typeof p.pitch === 'number' && p.pitch >= 12 && p.pitch <= 127) return p.pitch;
+  // Atenção: no ABCJS, p.pitch é a posição diatônica (C=0, c=7, a=12...),
+  // NÃO é MIDI. Tratar pitch>=12 como MIDI quebrava notas de lá agudo para cima.
   if(typeof p.verticalPos === 'number'){
     const vp = p.verticalPos, octv = 4 + Math.floor(vp / 7), diat = ((vp % 7) + 7) % 7;
-    const nameHasAcc = p.name && /[#b]/.test(String(p.name));
-    let acc = 0;
-    if(!nameHasAcc){
-      if(p.accidental === 'sharp' || p.accidental === 1) acc = 1;
-      else if(p.accidental === 'flat' || p.accidental === -1) acc = -1;
-      else if(p.accidental === 'natural' || p.accidental === 0) acc = 0;
-      else if(keyAcc) acc = keyAcc['CDEFGAB'[diat]] || 0; // armadura (ex.: Lá maior = F#, C#, G#)
-    }
+    let acc = accidentalValue(p.accidental);
+    if(acc === undefined && p.name && /#/.test(String(p.name))) acc = 1;
+    if(acc === undefined && p.name && /b/.test(String(p.name))) acc = -1;
+    if(acc === undefined) acc = keyAcc ? (keyAcc['CDEFGAB'[diat]] || 0) : 0; // armadura (ex.: Lá maior = F#, C#, G#)
     return (octv + 1) * 12 + DIATONIC_SEMITONES[diat] + acc;
   }
   if(p.name){
@@ -50,6 +52,53 @@ export function pitchToMidi(p, keyAcc){
   }
   if(typeof p.pitch === 'number' && p.pitch >= 0 && p.pitch <= 7) return 60 + DIATONIC_SEMITONES[p.pitch];
   return null;
+}
+
+// Expande sinais de repetição e casas 1/2 na ordem em que a música é tocada.
+// O ABCJS entrega os elementos como escritos: sem isto, :| é ignorado e as
+// casas 1 e 2 são tocadas uma depois da outra.
+export function expandRepeats(voice){
+  const out = [];
+  let pc = 0, repeatStart = 0, pass = 1, skipping = false;
+  const doneRepeats = new Set();
+  let guard = 0;
+  while(pc < voice.length && guard++ < 20000 && out.length < 10000){
+    const el = voice[pc];
+    if(el.el_type === 'bar'){
+      const type = el.type || '';
+      const ending = el.startEnding != null ? parseInt(el.startEnding, 10) : null;
+      if(skipping){
+        if(ending != null){
+          skipping = false;
+          if(ending === pass){ out.push(el); pc++; }
+          else { skipping = true; pc++; }
+          continue;
+        }
+        if(el.endEnding){ skipping = false; pass = 1; repeatStart = pc + 1; out.push(el); pc++; continue; }
+        pc++; continue;
+      }
+      if(ending != null && type !== 'bar_right_repeat' && type !== 'bar_dbl_repeat'){
+        if(ending !== pass){ skipping = true; pc++; continue; }
+        out.push(el); pc++; continue;
+      }
+      if(type === 'bar_right_repeat' || type === 'bar_dbl_repeat'){
+        out.push(el);
+        if(!doneRepeats.has(pc)){
+          doneRepeats.add(pc); pass = 2; pc = repeatStart; continue;
+        }
+        pass = 1; repeatStart = pc + 1; pc++; continue;
+      }
+      if(type === 'bar_left_repeat'){
+        out.push(el); repeatStart = pc + 1; pass = 1; pc++; continue;
+      }
+      out.push(el);
+      if(el.endEnding && pass === 2){ pass = 1; repeatStart = pc + 1; }
+      pc++; continue;
+    }
+    if(!skipping) out.push(el);
+    pc++;
+  }
+  return out;
 }
 
 export function extractNotes(tune){
@@ -67,8 +116,7 @@ export function extractNotes(tune){
       if(nota) keyAcc[nota] = a.acc === 'sharp' ? 1 : a.acc === 'flat' ? -1 : 0;
     });
     const barAcc = {};
-    let tiePending = false;
-    voice.forEach(el => {
+    expandRepeats(voice).forEach(el => {
       if(el.el_type === 'bar'){ Object.keys(barAcc).forEach(k => delete barAcc[k]); return; }
       if(el.el_type !== 'note'){ beat += el.duration || 0; return; }
       const dur = el.duration || 0.25;
@@ -77,21 +125,19 @@ export function extractNotes(tune){
           const diat = ((p.verticalPos % 7) + 7) % 7;
           const letra = 'CDEFGAB'[diat];
           const chave = letra + ':' + p.verticalPos;
-          let acc;
-          if(p.accidental === 'sharp' || p.accidental === 1) acc = 1;
-          else if(p.accidental === 'flat' || p.accidental === -1) acc = -1;
-          else if(p.accidental === 'natural' || p.accidental === 0) acc = 0;
+          const acc = accidentalValue(p.accidental);
           if(acc !== undefined) barAcc[chave] = acc;
           const efetivo = acc !== undefined ? acc : (chave in barAcc ? barAcc[chave] : (keyAcc[letra] || 0));
           return pitchToMidi(p, { [letra]: efetivo });
         }).filter(v => v != null);
         const midi = midis.length ? Math.max(...midis) : null;
         const elems = ((el.abselem && el.abselem.elemset) || []).flat().filter(e => e && e.classList);
-        // Se a nota está ligada da anterior, não conta como novo alvo
-        const tied = tiePending; // continuação de ligadura não é novo alvo; pausa nunca é alvo
+        // Ligadura de prolongamento: no ABCJS quem marca é a nota (pitch):
+        // startTie na primeira, endTie na continuação. A continuação não é
+        // novo alvo; ligadura de expressão (slur) conta todas as notas.
+        const tied = el.pitches.some(p => p && p.endTie);
         const isTarget = midi != null && !tied;
         events.push({ midi, dur, start: beat, elems, target: isTarget });
-        if(el.endTie) tiePending = true; else tiePending = false;
       } else {
         events.push({ midi: null, dur, start: beat, elems: [], target: false });
       }
@@ -215,6 +261,7 @@ window.SEEDS = SEEDS;
 window.metaCache = metaCache;
 window.pitchToMidi = pitchToMidi;
 window.extractNotes = extractNotes;
+window.expandRepeats = expandRepeats;
 window.getTempo = getTempo;
 window.songMeta = songMeta;
 window.abcSoPartitura = abcSoPartitura;
