@@ -1,8 +1,8 @@
 // ===== Turmas e alunos (professor Pro) =====
-import { S, save, todayStr, isPro } from './state.js?v=20261212g';
-import { DB, dbSave } from './firebase.js?v=20261212g';
-import { openModal, closeModal, toast, esc } from './ui.js?v=20261212g';
-import { I } from './icons.js?v=20261212g';
+import { S, save, todayStr, isPro } from './state.js?v=20261212h';
+import { DB, dbSave, carregarUso } from './firebase.js?v=20261212h';
+import { openModal, closeModal, toast, esc } from './ui.js?v=20261212h';
+import { I } from './icons.js?v=20261212h';
 
 function gerarCodigoTurma(){
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -11,6 +11,20 @@ function gerarCodigoTurma(){
   return s;
 }
 const slug = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'') || 'item';
+
+
+function painelUsoHtml(){
+  const disp = Object.values((DB.uso && DB.uso.dispositivos) || {});
+  const agora = Date.now(), dia = 24*60*60*1000;
+  const hoje = disp.filter(d => agora - (d.ultimo||0) < dia).length;
+  const semana = disp.filter(d => agora - (d.ultimo||0) < 7*dia).length;
+  const visitas = disp.reduce((a,d) => a + (d.visitas||0), 0);
+  const concluidas = disp.reduce((a,d) => a + (d.concluidas||0), 0);
+  return '<div class="turma-card"><h3>📊 Uso do aplicativo</h3>'
+    + '<p style="margin:6px 0">Aparelhos que já usaram: <b>' + disp.length + '</b> · hoje: <b>' + hoje + '</b> · últimos 7 dias: <b>' + semana + '</b></p>'
+    + '<p style="margin:6px 0">Visitas: <b>' + visitas + '</b> · Músicas concluídas: <b>' + concluidas + '</b></p>'
+    + '<small>Contagem anônima por aparelho, sem nome nem localização.</small></div>';
+}
 
 export function renderTurmas(){
   const list = document.getElementById('turmasList');
@@ -23,10 +37,10 @@ export function renderTurmas(){
   }
   const minhas = DB.turmas.filter(t => t.professorId === S.conta);
   if(!minhas.length){
-    list.innerHTML = '<div class="empty-state">Nenhuma turma ainda. Clique em <b>Nova turma</b> para começar. 🎓</div>';
+    list.innerHTML = painelUsoHtml() + '<div class="empty-state">Nenhuma turma ainda. Clique em <b>Nova turma</b> para começar. 🎓</div>';
     return;
   }
-  list.innerHTML = minhas.map(t => {
+  list.innerHTML = painelUsoHtml() + minhas.map(t => {
     const alunos = Object.values(DB.alunos).filter(a => a.turmaId === t.id);
     alunos.sort((a,b) => (b.xp || 0) - (a.xp || 0));
     const rows = alunos.length

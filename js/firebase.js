@@ -1,7 +1,7 @@
 // ===== Firestore wrapper =====
 // Depende de: nenhum
 
-export const DB = { turmas: [], alunos: {}, contasGlobais: {}, compras: [], loaded: false };
+export const DB = { turmas: [], alunos: {}, contasGlobais: {}, compras: [], uso: { dispositivos: {} }, loaded: false };
 
 export const FB = {
   _ready: null,
@@ -71,3 +71,40 @@ window.FB = FB;
 window.dbLoad = dbLoad;
 window.dbSave = dbSave;
 window.scheduleDbSave = scheduleDbSave;
+
+// ===== Uso do aplicativo (anônimo, por aparelho) =====
+export function idAparelho(){
+  let id = localStorage.getItem('clave.aparelho');
+  if(!id){ id = 'd' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem('clave.aparelho', id); }
+  return id;
+}
+async function escreverUso(parcial){
+  await FB.init();
+  const { db, doc, setDoc } = window.FirebaseService;
+  await setDoc(doc(db, 'clave', 'uso'), parcial, { merge: true });
+}
+export async function registrarUso(concluiu){
+  try{
+    const id = idAparelho(), agora = Date.now();
+    const atual = (DB.uso.dispositivos && DB.uso.dispositivos[id]) || {};
+    const novo = {
+      primeiro: atual.primeiro || agora,
+      ultimo: agora,
+      visitas: (atual.visitas || 0) + (concluiu ? 0 : 1),
+      concluidas: (atual.concluidas || 0) + (concluiu ? 1 : 0)
+    };
+    DB.uso.dispositivos[id] = novo;
+    await escreverUso({ dispositivos: { [id]: novo } });
+  }catch(e){ console.warn('uso:', e); }
+}
+export async function carregarUso(){
+  try{
+    await FB.init();
+    const { db, doc, getDoc } = window.FirebaseService;
+    const snap = await getDoc(doc(db, 'clave', 'uso'));
+    if(snap.exists()) DB.uso = { dispositivos: (snap.data().dispositivos || {}) };
+  }catch(e){ console.warn('uso:', e); }
+  return DB.uso;
+}
+window.registrarUso = registrarUso;
+window.carregarUso = carregarUso;
