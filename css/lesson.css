@@ -162,3 +162,14 @@
 
 #confetti{position:fixed;inset:0;z-index:300;pointer-events:none;display:none}
 .paper{scroll-behavior:smooth}
+
+/* Partitura manda: cabeçalho/controles/piano compactos, 2+ pentagramas visíveis */
+.lesson-tip{display:none !important}
+.lesson{gap:6px;padding:8px 12px 8px}
+.lesson-title h2{font-size:16px}
+.lesson-title small{display:none}
+.lesson-controls{flex-wrap:nowrap;overflow-x:auto;padding:5px 8px;scrollbar-width:none}
+.lesson-controls::-webkit-scrollbar{display:none}
+.piano{height:clamp(92px,18vh,128px) !important}
+.paper{padding:12px 14px 16px}
+@media (max-height:760px){.piano{height:clamp(84px,16vh,108px) !important}}
