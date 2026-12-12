@@ -95,12 +95,23 @@ function midiFromAbc(abc){
 }
 
 export function buildPianoFromRange(song){
-  let r = S.ranges[song.id];
-  if(!r || !r.from || !r.to) r = { from: 'C,', to: 'c' };
-  const lo = midiFromAbc(r.from) ?? 48;
-  const hi = midiFromAbc(r.to)   ?? 72;
-  const a  = Math.min(lo, hi);
-  const b  = Math.max(lo, hi);
+  // Faixa automática: uma oitava começando na nota mais grave da música
+  // (ex.: música entre Sol e Fá -> teclado de Sol a Sol).
+  let a = null, b = null;
+  const r = S.ranges && S.ranges[song.id];
+  if(!(r && r._custom) && L && L.targets && L.targets.length){
+    const ms = L.targets.map(t => t.midi);
+    const mn = Math.min(...ms), mx = Math.max(...ms);
+    a = isBlack(mn) ? mn - 1 : mn;
+    b = Math.max(a + 12, mx);
+    if(isBlack(b)) b += 1;
+  } else {
+    let rr = r;
+    if(!rr || !rr.from || !rr.to) rr = { from: 'C', to: 'c' };
+    const lo = midiFromAbc(rr.from) ?? 60;
+    const hi = midiFromAbc(rr.to)   ?? 72;
+    a = Math.min(lo, hi); b = Math.max(lo, hi);
+  }
   const notes = [];
   for(let m = a; m <= b; m++) notes.push(m);
   if(!notes.length){ for(let m = 48; m <= 72; m++) notes.push(m); }
