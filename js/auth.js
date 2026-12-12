@@ -198,6 +198,7 @@ export async function criarConta(){
       { contasGlobais: { [uid]: perfil } },
       { merge: true });
     DB.contasGlobais[uid] = perfil;
+    if(window.enviarPlanilha) enviarPlanilha({ tipo:'conta', id:uid, nome:perfil.nome, email:perfil.email, plano: perfil.pro ? 'Pro' : 'Grátis' });
     S.conta = uid;
     S.alunoSessao = null;
     save();

@@ -1,5 +1,6 @@
 // ===== Configurações globais =====
 export const PIX_KEY = '';
+export const PLANILHA_URL = 'https://script.google.com/macros/s/AKfycbycbmKvpRLk1vJzCMoK-qhK01qYxc7aw-2l0WKi6MjPDyuXGgofdX4XVKvmuIiYGRqi/exec'; // URL do Apps Script da planilha automática
 export const CHANGELOG_URL = 'https://raw.githubusercontent.com/albertinosesc/nbmaplicativos.github.oi/main/aplicativos/01/musicatrilha/atualizacoes.txt';
 export const IS_PRO_KEY = 'clave.isPro';
 export const LS = 'clave.v3';

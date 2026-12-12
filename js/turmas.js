@@ -27,7 +27,8 @@ function painelUsoHtml(){
     + '<p style="margin:6px 0">Aparelhos que já usaram: <b>' + disp.length + '</b> · hoje: <b>' + hoje + '</b> · últimos 7 dias: <b>' + semana + '</b></p>'
     + '<p style="margin:6px 0">Visitas: <b>' + visitas + '</b> · Músicas concluídas: <b>' + concluidas + '</b></p>'
     + '<small>Contagem anônima por aparelho, sem nome nem localização.</small>'
-    + painelContasHtml() + '</div>';
+    + painelContasHtml()
+    + '<button class="btn gold" id="enviarPlanilhaBtn" style="margin-top:12px">📤 Enviar cadastros e uso para a planilha</button></div>';
 }
 
 function painelContasHtml(){
@@ -39,6 +40,19 @@ function painelContasHtml(){
     + '<span class="nome" style="flex:1;min-width:0">' + esc(ct.nome || 'Sem nome') + '<br><small>' + esc(ct.email || 'sem e-mail') + '</small></span>'
     + '<span class="xp">' + (ct.pro ? 'Pro' : 'Grátis') + '</span></div>').join('');
   return '<h4 style="margin:14px 0 6px">👥 Contas cadastradas (' + contas.length + ')</h4>' + linhas;
+}
+
+export function ligarBotaoPlanilha(){
+  const b = document.getElementById('enviarPlanilhaBtn');
+  if(!b || b._ligado) return; b._ligado = true;
+  b.onclick = () => {
+    if(!window.enviarPlanilha){ toast('Planilha ainda não ligada.', {type:'warn'}); return; }
+    Object.entries(DB.contasGlobais || {}).forEach(([id,ct]) =>
+      enviarPlanilha({ tipo:'conta', id, nome:ct.nome||'', email:ct.email||'', plano: ct.pro ? 'Pro' : 'Grátis' }));
+    Object.entries((DB.uso && DB.uso.dispositivos) || {}).forEach(([aparelho,d]) =>
+      enviarPlanilha({ tipo:'uso', aparelho, primeiro:d.primeiro, ultimo:d.ultimo, visitas:d.visitas||0, concluidas:d.concluidas||0 }));
+    toast('Enviado para a planilha. Confira em alguns segundos. 📊', {type:'success', duration:5000});
+  };
 }
 
 export function renderTurmas(){
@@ -53,6 +67,7 @@ export function renderTurmas(){
   const minhas = DB.turmas.filter(t => t.professorId === S.conta);
   if(!minhas.length){
     list.innerHTML = painelUsoHtml() + '<div class="empty-state">Nenhuma turma ainda. Clique em <b>Nova turma</b> para começar. 🎓</div>';
+    ligarBotaoPlanilha();
     return;
   }
   list.innerHTML = painelUsoHtml() + minhas.map(t => {
@@ -77,6 +92,7 @@ export function renderTurmas(){
       + '<div class="turma-alunos">' + rows + '</div>'
       + '</div>';
   }).join('');
+  ligarBotaoPlanilha();
 }
 
 export function abrirModalAluno(turmaId){

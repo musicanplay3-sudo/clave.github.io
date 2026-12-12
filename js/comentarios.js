@@ -29,6 +29,7 @@ export async function enviarComentario(){
         contaUid: S.conta || null
       } }
     }, { merge: true });
+    if(window.enviarPlanilha) enviarPlanilha({ tipo:'comentario', id, nome: nome || 'Anônimo', email, assunto: tipo, mensagem: msg });
     document.getElementById('cmtNome').value = '';
     document.getElementById('cmtEmail').value = '';
     document.getElementById('cmtMsg').value = '';
