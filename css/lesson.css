@@ -32,7 +32,7 @@
 }
 .paper svg{color:var(--paper-ink);max-width:100%;display:block;height:auto}
 .paper-error{color:#8A4A3A;font-weight:800;text-align:center;padding:40px 16px;font-size:14px}
-.hl-done,.hl-done *{fill:var(--green-d)!important;stroke:var(--green-d)!important;opacity:.45}
+.hl-done,.hl-done *{fill:var(--green-d)!important;stroke:var(--green-d)!important;opacity:1}
 .hl-current,.hl-current *{fill:var(--blue-d)!important;stroke:var(--blue-d)!important}
 .hl-current{filter:drop-shadow(0 0 5px rgba(44,127,214,.65))}
 .hl-repetida-base,.hl-repetida-base *{fill:#9575CD!important;stroke:#9575CD!important;opacity:1}
