@@ -123,9 +123,9 @@ export function renderSheet(){
   let tunes = null;
   try{
     tunes = ABCJS.renderAbc(paper, abcSoPartitura(L.song.abc), {
-      staffwidth: w, scale: 0.82, add_classes: true,
+      staffwidth: w, scale: 1.1, add_classes: true,
       paddingtop: 8, paddingbottom: 24, paddingleft: 4, paddingright: 4,
-      wrap: { minSpacing: 1.6, maxSpacing: 2.4, preferredMeasuresPerLine: 6 }
+      wrap: { minSpacing: 1.7, maxSpacing: 2.6, preferredMeasuresPerLine: 4 }
     });
   }catch(err){
     paper.innerHTML = '<div class="paper-error">Erro: ' + esc(err.message) + '</div>';
