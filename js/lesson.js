@@ -1,12 +1,12 @@
 // ===== Lição: init, renderSheet, piano, evaluate =====
 // Depende de: state.js, songs.js, audio.js, ui.js, icons.js, config.js
 
-import { S, save, addXp, salvarProgressoMusica, todayStr } from './state.js?v=20261212d';
-import { extractNotes, getTempo, abcSoPartitura } from './songs.js?v=20261212d';
-import { instNote, sfxWrong, sfxFanfare, sfxFail, startPlayback, stopPlayback, PB, MET, metStop, metStart } from './audio.js?v=20261212d';
-import { openModal, closeModal, toast, esc, confettiBurst } from './ui.js?v=20261212d';
-import { I, mascotSVG } from './icons.js?v=20261212d';
-import { DIFF_LABEL } from './config.js?v=20261212d';
+import { S, save, addXp, salvarProgressoMusica, todayStr, daysBetween, withStatus } from './state.js?v=20261212e';
+import { extractNotes, getTempo, abcSoPartitura } from './songs.js?v=20261212e';
+import { instNote, sfxWrong, sfxFanfare, sfxFail, startPlayback, stopPlayback, PB, MET, metStop, metStart } from './audio.js?v=20261212e';
+import { openModal, closeModal, toast, esc, confettiBurst } from './ui.js?v=20261212e';
+import { I, mascotSVG } from './icons.js?v=20261212e';
+import { DIFF_LABEL } from './config.js?v=20261212e';
 
 export let L = null;
 let hintTimer = 0;
@@ -332,7 +332,7 @@ export function finishLesson(){
   const gems = 5 + (perfect ? 3 : 0);
   S.gems += gems;
   const d = todayStr();
-  if(S.lastDay !== d){ const diff = S.lastDay ? window.daysBetween(S.lastDay, d) : 999; S.streak = diff === 1 ? S.streak + 1 : 1; S.lastDay = d; }
+  if(S.lastDay !== d){ const diff = S.lastDay ? daysBetween(S.lastDay, d) : 999; S.streak = diff === 1 ? S.streak + 1 : 1; S.lastDay = d; }
   if(window.salvarProgressoMusica) salvarProgressoMusica(L.song.id, stars, acc);
   save();
   if(window.updateHUD) updateHUD();
@@ -351,7 +351,7 @@ export function finishLesson(){
     });
     accRitmo = total > 0 ? Math.round(100 * ok / total) : null;
   }
-  const next = window.withStatus ? withStatus(window.SEEDS).find(s => !s.done) : null;
+  const next = withStatus(window.SEEDS).find(s => !s.done) || null;
   const maxCombo = L.maxCombo, song = L.song;
   const statsHtml = '<div class="stats-grid' + (accRitmo != null ? ' five' : '') + '">'
     + '<div class="stat"><b>+' + (notesXp + bonus + perfect) + '</b><span>XP</span></div>'
