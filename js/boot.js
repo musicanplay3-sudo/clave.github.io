@@ -1,19 +1,19 @@
 // ===== Boot — ponto de entrada =====
-import { S, save, touchToday, applyPlanClasses, effStreak, withStatus } from './state.js?v=20261212i';
-import { DB, dbLoad, registrarUso, carregarUso } from './firebase.js?v=20261212i';
-import { loadRemoteSongs } from './songs.js?v=20261212i';
-import { updateSoundBtn, metSetButton, updatePlayUI } from './audio.js?v=20261212i';
-import { injectIcons, mascotSVG, I } from './icons.js?v=20261212i';
-import { renderTrilha, renderSidebar, worldOf } from './trilha.js?v=20261212i';
-import { renderBiblioteca, abrirPreview } from './biblioteca.js?v=20261212i';
-import { renderVideos } from './videos.js?v=20261212i';
-import { renderTurmas } from './turmas.js?v=20261212i';
-import { renderLoja } from './loja.js?v=20261212i';
-import { route } from './router.js?v=20261212i';
-import { wire } from './wire.js?v=20261212i';
-import { openModal, closeModal, toast, esc } from './ui.js?v=20261212i';
-import { initLesson } from './lesson.js?v=20261212i';
-import { abrirModalConta, abrirModalPro, abrirLoginConta, abrirLoginTurma } from './auth.js?v=20261212i';
+import { S, save, touchToday, applyPlanClasses, effStreak, withStatus } from './state.js?v=20261212j';
+import { DB, dbLoad, registrarUso, carregarUso } from './firebase.js?v=20261212j';
+import { loadRemoteSongs } from './songs.js?v=20261212j';
+import { updateSoundBtn, metSetButton, updatePlayUI } from './audio.js?v=20261212j';
+import { injectIcons, mascotSVG, I } from './icons.js?v=20261212j';
+import { renderTrilha, renderSidebar, worldOf } from './trilha.js?v=20261212j';
+import { renderBiblioteca, abrirPreview } from './biblioteca.js?v=20261212j';
+import { renderVideos } from './videos.js?v=20261212j';
+import { renderTurmas } from './turmas.js?v=20261212j';
+import { renderLoja } from './loja.js?v=20261212j';
+import { route } from './router.js?v=20261212j';
+import { wire } from './wire.js?v=20261212j';
+import { openModal, closeModal, toast, esc } from './ui.js?v=20261212j';
+import { initLesson } from './lesson.js?v=20261212j';
+import { abrirModalConta, abrirModalPro, abrirLoginConta, abrirLoginTurma } from './auth.js?v=20261212j';
 
 // Silencia aviso de AudioContext
 (function(){
@@ -183,7 +183,7 @@ async function renderChangelog(host){
   if(!host) return;
   host.innerHTML = '<div style="color:var(--ink3);font-size:13px;font-weight:700">Carregando…</div>';
   try{
-    const { CHANGELOG_URL } = await import('./config.js?v=20261212i');
+    const { CHANGELOG_URL } = await import('./config.js?v=20261212j');
     const res = await fetch(CHANGELOG_URL, { cache: 'no-cache' });
     if(!res.ok) throw new Error('HTTP ' + res.status);
     const txt = await res.text();

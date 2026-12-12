@@ -1,12 +1,12 @@
 // ===== Todos os event listeners =====
-import { S, save } from './state.js?v=20261212i';
-import { setSound, metToggleSound, metToggleLight } from './audio.js?v=20261212i';
-import { toast, closeModal } from './ui.js?v=20261212i';
-import { setLibView, deleteCustom, abrirPreview } from './biblioteca.js?v=20261212i';
-import { requestExit, toggleListen, initLesson } from './lesson.js?v=20261212i';
-import { sairSessaoAluno } from './turmas.js?v=20261212i';
-import { abrirModalConta, abrirModalPro } from './auth.js?v=20261212i';
-import { enviarComentario } from './comentarios.js?v=20261212i';
+import { S, save } from './state.js?v=20261212j';
+import { setSound, metToggleSound, metToggleLight } from './audio.js?v=20261212j';
+import { toast, closeModal } from './ui.js?v=20261212j';
+import { setLibView, deleteCustom, abrirPreview } from './biblioteca.js?v=20261212j';
+import { requestExit, toggleListen, initLesson } from './lesson.js?v=20261212j';
+import { sairSessaoAluno } from './turmas.js?v=20261212j';
+import { abrirModalConta, abrirModalPro } from './auth.js?v=20261212j';
+import { enviarComentario } from './comentarios.js?v=20261212j';
 
 export function wire(){
   window.addEventListener('hashchange', () => { if(window.route) route(); });
