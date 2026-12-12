@@ -97,8 +97,11 @@ export function startPlayback(sess){
   const g = ctx.createGain(); g.gain.value = 1; g.connect(master);
   PB.gain = g; PB.session = sess; PB.playing = true;
   const token = ++PB.token;
-  sess.events.forEach(ev => {
-    if(ev.midi != null) instNote(ev.midi, Math.max(0.18, ev.dur * sess.spw * 0.92), t0 + ev.start * sess.spw, 0.75, g);
+  sess.events.forEach((ev, i) => {
+    if(ev.midi == null || ev.tied) return; // continuação de ligadura não toca de novo
+    let dur = ev.dur;
+    for(let j = i + 1; j < sess.events.length && sess.events[j].tied; j++) dur += sess.events[j].dur;
+    instNote(ev.midi, Math.max(0.18, dur * sess.spw * 0.92), t0 + ev.start * sess.spw, 0.75, g);
   });
   const end = t0 + sess.total * sess.spw + 0.25;
   const step = () => {

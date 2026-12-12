@@ -138,7 +138,7 @@ export function extractNotes(tune){
         // novo alvo; ligadura de expressão (slur) conta todas as notas.
         const tied = tiePending || el.endTie || el.pitches.some(p => p && (p.endTie || (p.abselem && p.abselem.endTie)));
         const isTarget = midi != null && !tied;
-        events.push({ midi, dur, start: beat, elems, target: isTarget });
+        events.push({ midi, dur, start: beat, elems, target: isTarget, tied: !!tied });
         tiePending = !!(el.startTie || el.pitches.some(p => p && (p.startTie || (p.abselem && p.abselem.startTie))));
       } else {
         events.push({ midi: null, dur, start: beat, elems: [], target: false });
