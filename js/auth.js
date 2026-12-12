@@ -232,11 +232,16 @@ export async function entrarConta(){
     const snap = await getDoc(doc(db, 'clave', 'dados'));
     const dados = snap.exists() ? snap.data() : {};
     const contasGlobais = dados.contasGlobais || {};
-    const c = contasGlobais[uid];
+    let c = contasGlobais[uid];
     if(!c){
-      toast('Perfil não encontrado.', { type: 'error' });
-      if(btn){ btn.disabled = false; btn.innerHTML = originalHtml; }
-      return;
+      // Conta existe no login mas o perfil se perdeu: recria na hora.
+      const donos = ['albertinosesc@gmail.com','albertinosesc2025@gmail.com','albertinofilho@sescbahia.com.br'];
+      c = { id: uid, nome: email.split('@')[0], email, pro: donos.includes(email),
+            xp: 0, compras: [], musicasConcluidas: {}, ofensiva: 0, diasEstudados: {}, criadoEm: new Date().toISOString() };
+      contasGlobais[uid] = c;
+      DB.contasGlobais = contasGlobais;
+      try{ await dbSave('recria perfil ' + email); }catch(e){}
+      if(window.enviarPlanilha) enviarPlanilha({ tipo:'conta', id:uid, nome:c.nome, email, plano: c.pro ? 'Pro' : 'Grátis' });
     }
     DB.contasGlobais = contasGlobais;
     S.conta = uid;
