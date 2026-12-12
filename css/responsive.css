@@ -236,3 +236,46 @@ html.lite-mode .btn:active{transform:none !important}
   #aurora i,#bgNotes span,.mascot svg,.w-node.current::after{animation:none!important}
   html{scroll-behavior:auto}
 }
+/* ===== Lição responsiva definitiva (celular, tablet e PC) =====
+   A lição ocupa a tela toda abaixo da barra; a partitura fica com
+   todo o espaço que sobra e o piano encosta embaixo, sem vão. */
+body.in-lesson{overflow:hidden !important}
+#view-licao.active{
+  position:fixed !important;top:var(--header-h) !important;
+  left:0 !important;right:0 !important;bottom:0 !important;
+  height:auto !important;min-height:0 !important;
+  display:flex !important;overflow:hidden !important;z-index:5;
+}
+#view-licao:not(.active){display:none !important;position:static !important}
+#view-licao.active .lesson{
+  flex:1 1 auto !important;height:100% !important;min-height:0 !important;
+  display:flex !important;flex-direction:column !important;
+  gap:6px !important;padding:8px 12px 6px !important;
+}
+#view-licao .lesson-top,#view-licao .lesson-progress,
+#view-licao .lesson-controls{flex-shrink:0 !important}
+#view-licao .lesson-tip{display:none !important}
+#view-licao .paper-wrap{
+  flex:1 1 0 !important;min-height:0 !important;height:auto !important;
+  max-height:none !important;overflow:hidden !important;position:relative !important;
+}
+#view-licao .paper{
+  position:absolute !important;inset:0 !important;height:auto !important;
+  overflow-y:auto !important;overflow-x:hidden !important;
+  padding:14px 16px 18px !important;scroll-behavior:smooth;
+}
+#view-licao .lesson-controls{flex-wrap:nowrap !important;overflow-x:auto !important;padding:5px 8px !important}
+#view-licao .piano-scroll{position:static !important;flex-shrink:0 !important;margin-top:0 !important}
+#view-licao .piano{height:clamp(96px,19vh,150px) !important}
+#view-licao .kbd-line{display:none !important}
+/* Tablet/PC deitado: barra some na lição, mais altura para a partitura */
+@media (orientation:landscape) and (max-height:900px){
+  body.in-lesson #topbar{display:none !important}
+  body.in-lesson #view-licao.active{top:0 !important}
+  #view-licao .piano{height:clamp(84px,17vh,116px) !important}
+}
+/* Celular em pé: piano um pouco menor, controles roláveis */
+@media (max-width:640px){
+  #view-licao .piano{height:clamp(88px,16vh,120px) !important}
+  #view-licao.active .lesson{padding:6px 8px 4px !important}
+}
