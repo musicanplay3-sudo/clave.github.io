@@ -1,8 +1,8 @@
 // ===== Turmas e alunos (professor Pro) =====
-import { S, save, todayStr, isPro } from './state.js?v=20261212f';
-import { DB, dbSave } from './firebase.js?v=20261212f';
-import { openModal, closeModal, toast, esc } from './ui.js?v=20261212f';
-import { I } from './icons.js?v=20261212f';
+import { S, save, todayStr, isPro } from './state.js?v=20261212g';
+import { DB, dbSave } from './firebase.js?v=20261212g';
+import { openModal, closeModal, toast, esc } from './ui.js?v=20261212g';
+import { I } from './icons.js?v=20261212g';
 
 function gerarCodigoTurma(){
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
