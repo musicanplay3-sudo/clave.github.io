@@ -6,6 +6,18 @@ import { toast } from './ui.js';
 import { MUSIC_DIR } from './config.js';
 
 export const SEEDS = [];
+
+// Só o pentagrama: remove campos de texto do cabeçalho (T:, C:, Z:, O:, A:, etc.)
+// e letras (W:/w:), mantendo o necessário para desenhar/tocar (X, M, L, Q, K, V).
+export function abcSoPartitura(abc){
+  const manter = new Set(['X','M','L','Q','K','V']);
+  return String(abc || '').split('\n').filter(linha => {
+    const m = linha.match(/^([A-Za-z]):/);
+    if(m) return manter.has(m[1]);
+    if(/^%%(title|composer|subtitle|text|begintext)/i.test(linha)) return false;
+    return true;
+  }).join('\n');
+}
 export const metaCache = new Map();
 
 const DIATONIC_SEMITONES = [0,2,4,5,7,9,11];
@@ -179,4 +191,5 @@ window.pitchToMidi = pitchToMidi;
 window.extractNotes = extractNotes;
 window.getTempo = getTempo;
 window.songMeta = songMeta;
+window.abcSoPartitura = abcSoPartitura;
 window.loadRemoteSongs = loadRemoteSongs;

@@ -3,7 +3,7 @@ import { S, save, withStatus, todayStr } from './state.js';
 import { DB } from './firebase.js';
 import { openModal, closeModal, toast, esc } from './ui.js';
 import { I } from './icons.js';
-import { songMeta, extractNotes, getTempo } from './songs.js';
+import { songMeta, extractNotes, getTempo, abcSoPartitura } from './songs.js';
 import { DIFF_LABEL } from './config.js';
 
 export function musicasVisiveis(){
@@ -182,7 +182,7 @@ export function abrirPreview(song, opts){
     paper.innerHTML = '';
     let tunes = null;
     try{
-      tunes = ABCJS.renderAbc(paper, abc, {
+      tunes = ABCJS.renderAbc(paper, abcSoPartitura(abc), {
         staffwidth: w, scale: 1.0, add_classes: true,
         paddingtop: 6, paddingbottom: 10, paddingleft: 4, paddingright: 4,
         wrap: { minSpacing: 1.8, maxSpacing: 2.6, preferredMeasuresPerLine: 4 }

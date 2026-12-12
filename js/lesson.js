@@ -2,7 +2,7 @@
 // Depende de: state.js, songs.js, audio.js, ui.js, icons.js, config.js
 
 import { S, save, addXp, salvarProgressoMusica, todayStr } from './state.js';
-import { extractNotes, getTempo } from './songs.js';
+import { extractNotes, getTempo, abcSoPartitura } from './songs.js';
 import { instNote, sfxWrong, sfxFanfare, sfxFail, startPlayback, stopPlayback, PB, MET, metStop, metStart } from './audio.js';
 import { openModal, closeModal, toast, esc, confettiBurst } from './ui.js';
 import { I } from './icons.js';
@@ -122,9 +122,9 @@ export function renderSheet(){
   paper.innerHTML = '';
   let tunes = null;
   try{
-    tunes = ABCJS.renderAbc(paper, L.song.abc, {
+    tunes = ABCJS.renderAbc(paper, abcSoPartitura(L.song.abc), {
       staffwidth: w, scale: 1.15, add_classes: true,
-      paddingtop: -42, paddingbottom: 40, paddingleft: 4, paddingright: 4,
+      paddingtop: 8, paddingbottom: 24, paddingleft: 4, paddingright: 4,
       wrap: { minSpacing: 1.9, maxSpacing: 2.8, preferredMeasuresPerLine: 4 }
     });
   }catch(err){
