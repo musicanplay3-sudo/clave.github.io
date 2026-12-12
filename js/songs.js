@@ -110,7 +110,7 @@ let remoteLoaded = false;
 export async function loadRemoteSongs(){
   if(remoteLoaded) return;
   remoteLoaded = true;
-  const CACHE_KEY = 'clave.songsCache.v5';
+  const CACHE_KEY = 'clave.songsCache.v6';
   const CACHE_TTL_MS = 1000 * 60 * 60 * 12;
   try{
     const raw = localStorage.getItem(CACHE_KEY);
@@ -149,7 +149,10 @@ export async function loadRemoteSongs(){
           composer: (typeof item === 'object' && item.composer !== undefined)
             ? String(item.composer || '').trim()
             : (cM ? cM[1].trim() : ''),
-          abc
+          abc,
+          linha: (typeof item === 'object' && item.linha) || parseInt(file, 10) || null,
+          modalidade: (typeof item === 'object' && item.modalidade) || null,
+          dificuldadeAbc: (typeof item === 'object' && item.dificuldadeAbc != null) ? item.dificuldadeAbc : null
         });
         if(typeof item === 'object' && item.defaultRange && item.defaultRange.from && item.defaultRange.to){
           const dr = item.defaultRange;
