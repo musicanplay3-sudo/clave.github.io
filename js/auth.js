@@ -37,7 +37,9 @@ export function abrirModalConta(){
       '<div class="modal-head"><h3>Minha conta</h3><button class="icon-btn" id="mClose">' + I.x + '</button></div>'
       + '<div style="text-align:left;margin-top:8px">'
       +   '<p class="sub">' + (c.pro ? '⭐ Professor (Pro)' : 'Usuário') + '</p>'
-      +   '<b style="font-family:var(--font-disp);font-size:20px">' + esc(c.nome) + '</b>'
+      +   '<label>Nome (aparece no ranking)</label>'
+      +   '<div style="display:flex;gap:8px;margin:4px 0 8px"><input id="contaNome" type="text" value="' + esc(c.nome) + '" maxlength="30" style="flex:1">'
+      +   '<button class="btn green small" id="salvarNome">Salvar</button></div>'
       +   '<p class="sub" style="margin-top:6px">E-mail: ' + esc(c.email || '—') + '</p>'
       +   '<p class="sub">XP: ' + (c.xp || 0) + ' • Ofensiva: ' + (c.ofensiva || 0) + '</p>'
       +   (turma ? '<p class="sub" style="margin-top:6px">Turma: <b>' + esc(turma.nome) + '</b></p>' : '')
@@ -50,6 +52,15 @@ export function abrirModalConta(){
     );
     document.getElementById('mClose').onclick =
       document.getElementById('contaFechar').onclick = () => closeModal();
+    document.getElementById('salvarNome').onclick = async () => {
+      const novo = (document.getElementById('contaNome').value || '').trim();
+      if(novo.length < 2){ toast('Nome muito curto.', { type:'warn' }); return; }
+      c.nome = novo;
+      try{ await dbSave('altera nome'); }catch(e){}
+      if(window.renderSidebar) renderSidebar();
+      if(window.renderTrilha) renderTrilha();
+      toast('Nome alterado! 🎹', { type:'success' });
+    };
     const btnPro = document.getElementById('virarPro');
     if(btnPro) btnPro.onclick = () => { closeModal(true); abrirModalPro(); };
     document.getElementById('contaSair').onclick = async () => {
