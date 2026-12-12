@@ -86,10 +86,8 @@ export function abrirLoginConta(){
     '<div class="modal-head"><h3>Entrar / Criar conta</h3><button class="icon-btn" id="mClose">' + I.x + '</button></div>'
     + '<p class="modal-sub" style="text-align:left">Conta com e-mail e senha.</p>'
     + '<div style="text-align:left;margin-top:12px;display:flex;flex-direction:column;gap:10px">'
-    +   '<label>Nome</label>'
-    +   '<input id="loginNome" type="text" placeholder="Seu nome" style="width:100%" maxlength="20" autocomplete="username">'
-    +   '<label>E-mail</label>'
-    +   '<input id="loginEmail" type="email" placeholder="seu@email.com" style="width:100%" maxlength="80" autocomplete="email">'
+    +   '<label>Nome ou e-mail</label>'
+    +   '<input id="loginId" type="text" placeholder="Seu nome ou seu@email.com" style="width:100%" maxlength="80" autocomplete="username">'
     +   '<label>Senha</label>'
     +   '<input id="loginSenha" type="password" placeholder="Mínimo 6 caracteres" style="width:100%" maxlength="40" autocomplete="current-password">'
     +   '<label class="checkline" style="margin-top:8px">'
@@ -112,7 +110,7 @@ export function abrirLoginConta(){
   const esqueci = document.getElementById('esqueciSenha');
   if(esqueci) esqueci.onclick = (e) => {
     e.preventDefault();
-    const email = (document.getElementById('loginEmail').value || '').trim();
+    const email = (document.getElementById('loginId').value || '').trim();
     if(!email){ toast('Digite seu e-mail primeiro.', { type: 'warn' }); return; }
     try{
       const { auth } = window.FirebaseService;
@@ -167,8 +165,9 @@ export async function entrarAlunoTurma(){
 }
 
 export async function criarConta(){
-  const nome  = (document.getElementById('loginNome').value  || '').trim();
-  const email = (document.getElementById('loginEmail').value || '').trim().toLowerCase();
+  const ident = (document.getElementById('loginId').value || '').trim();
+  const email = ident.toLowerCase();
+  const nome  = ident.includes('@') ? ident.split('@')[0] : ident;
   const senha = (document.getElementById('loginSenha').value || '').trim();
   const notif = document.getElementById('loginNotif') ? document.getElementById('loginNotif').checked : false;
 
@@ -218,9 +217,15 @@ export async function criarConta(){
 }
 
 export async function entrarConta(){
-  const email = (document.getElementById('loginEmail').value || '').trim().toLowerCase();
+  let email = (document.getElementById('loginId').value || '').trim().toLowerCase();
   const senha = (document.getElementById('loginSenha').value || '').trim();
-  if(!email || !senha){ toast('Preencha e-mail e senha.', { type: 'warn' }); return; }
+  if(!email || !senha){ toast('Preencha nome ou e-mail e senha.', { type: 'warn' }); return; }
+  if(!email.includes('@')){
+    const achada = Object.values(DB.contasGlobais || {}).find(ct =>
+      String(ct.nome||'').toLowerCase() === email || String(ct.email||'').split('@')[0] === email);
+    if(achada && achada.email) email = String(achada.email).toLowerCase();
+    else { toast('Nome não encontrado. Tente com o e-mail.', { type: 'warn' }); return; }
+  }
   const btn = document.getElementById('entrarBtn');
   const originalHtml = btn ? btn.innerHTML : '';
   if(btn){ btn.disabled = true; btn.innerHTML = I.refresh + ' Entrando...'; }
