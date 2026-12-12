@@ -26,7 +26,19 @@ function painelUsoHtml(){
   return '<div class="turma-card"><h3>📊 Uso do aplicativo</h3>'
     + '<p style="margin:6px 0">Aparelhos que já usaram: <b>' + disp.length + '</b> · hoje: <b>' + hoje + '</b> · últimos 7 dias: <b>' + semana + '</b></p>'
     + '<p style="margin:6px 0">Visitas: <b>' + visitas + '</b> · Músicas concluídas: <b>' + concluidas + '</b></p>'
-    + '<small>Contagem anônima por aparelho, sem nome nem localização.</small></div>';
+    + '<small>Contagem anônima por aparelho, sem nome nem localização.</small>'
+    + painelContasHtml() + '</div>';
+}
+
+function painelContasHtml(){
+  const contas = Object.values(DB.contasGlobais || {});
+  if(!contas.length) return '<p style="margin:10px 0 0">Nenhuma conta cadastrada ainda.</p>';
+  contas.sort((a,b) => String(a.nome||'').localeCompare(String(b.nome||'')));
+  const linhas = contas.map(ct =>
+    '<div class="aluno-row"><span class="avatar">👤</span>'
+    + '<span class="nome" style="flex:1;min-width:0">' + esc(ct.nome || 'Sem nome') + '<br><small>' + esc(ct.email || 'sem e-mail') + '</small></span>'
+    + '<span class="xp">' + (ct.pro ? 'Pro' : 'Grátis') + '</span></div>').join('');
+  return '<h4 style="margin:14px 0 6px">👥 Contas cadastradas (' + contas.length + ')</h4>' + linhas;
 }
 
 export function renderTurmas(){
