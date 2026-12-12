@@ -10,13 +10,13 @@ export const SEEDS = [];
 // Só o pentagrama: remove campos de texto do cabeçalho (T:, C:, Z:, O:, A:, etc.)
 // e letras (W:/w:), mantendo o necessário para desenhar/tocar (X, M, L, Q, K, V).
 export function abcSoPartitura(abc){
-  const manter = new Set(['X','M','L','Q','K','V']);
+  const manter = new Set(['X','M','L','K','V']); // sem Q: (tempo)
   return String(abc || '').split('\n').filter(linha => {
     const m = linha.match(/^([A-Za-z]):/);
     if(m) return manter.has(m[1]);
-    if(/^%%(title|composer|subtitle|text|begintext)/i.test(linha)) return false;
+    if(/^%%(title|composer|subtitle|text|begintext|tempo)/i.test(linha)) return false;
     return true;
-  }).join('\n');
+  }).join('\n').replace(/\[Q:[^\]]*\]/g, '');
 }
 export const metaCache = new Map();
 
