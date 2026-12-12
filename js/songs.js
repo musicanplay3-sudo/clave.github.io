@@ -67,7 +67,7 @@ export function extractNotes(tune){
         const midi = midis.length ? Math.max(...midis) : null;
         const elems = ((el.abselem && el.abselem.elemset) || []).flat().filter(e => e && e.classList);
         // Se a nota está ligada da anterior, não conta como novo alvo
-        const tied = !!(el.startTie || el.startBeam || (el.abselem && el.abselem.startTie));
+        const tied = tiePending; // continuação de ligadura não é novo alvo; pausa nunca é alvo
         const isTarget = midi != null && !tied;
         events.push({ midi, dur, start: beat, elems, target: isTarget });
         if(el.endTie) tiePending = true; else tiePending = false;
