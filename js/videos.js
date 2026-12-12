@@ -1,8 +1,8 @@
 // ===== Vídeos tutoriais organizados por tópicos =====
 // Depende de: state.js, ui.js, icons.js
 
-import { openModal, closeModal, toast, esc } from './ui.js?v=20261212m';
-import { I } from './icons.js?v=20261212m';
+import { openModal, closeModal, toast, esc } from './ui.js?v=20261212n';
+import { I } from './icons.js?v=20261212n';
 
 // Tópicos — adicione novos aqui
 export const TOPICOS = [
