@@ -1,6 +1,7 @@
 // ===== Formulário de comentários =====
-import { S } from './state.js';
-import { toast } from './ui.js';
+import { S } from './state.js?v=20261212i';
+import { toast } from './ui.js?v=20261212i';
+import { FB } from './firebase.js?v=20261212i';
 
 export async function enviarComentario(){
   const nome  = (document.getElementById('cmtNome').value  || '').trim();
@@ -18,16 +19,16 @@ export async function enviarComentario(){
   if(btn){ btn.disabled = true; btn.innerHTML = '⏳ Enviando...'; }
 
   try{
-    const svc = window.FirebaseService;
-    await svc.init ? svc.init() : Promise.resolve();
-    const { db, doc, setDoc } = svc;
+    await FB.init(); // garante login anônimo antes de gravar
+    const { db, doc, setDoc } = window.FirebaseService;
     const id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
-    await setDoc(doc(db, 'comentarios', id), {
-      id, nome: nome || 'Anônimo', email: email || '', tipo, mensagem: msg,
-      criadoEm: new Date().toISOString(),
-      contaUid: S.conta || null,
-      userAgent: (navigator.userAgent || '').slice(0, 120)
-    });
+    await setDoc(doc(db, 'clave', 'comentarios'), {
+      itens: { [id]: {
+        id, nome: nome || 'Anônimo', email: email || '', tipo, mensagem: msg,
+        criadoEm: new Date().toISOString(),
+        contaUid: S.conta || null
+      } }
+    }, { merge: true });
     document.getElementById('cmtNome').value = '';
     document.getElementById('cmtEmail').value = '';
     document.getElementById('cmtMsg').value = '';
