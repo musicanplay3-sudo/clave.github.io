@@ -123,7 +123,7 @@ export function renderSheet(){
   let tunes = null;
   try{
     tunes = ABCJS.renderAbc(paper, abcSoPartitura(L.song.abc), {
-      staffwidth: w, scale: 0.95, add_classes: true,
+      staffwidth: w, scale: 0.82, add_classes: true,
       paddingtop: 8, paddingbottom: 24, paddingleft: 4, paddingright: 4,
       wrap: { minSpacing: 1.6, maxSpacing: 2.4, preferredMeasuresPerLine: 6 }
     });
