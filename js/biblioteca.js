@@ -1,10 +1,10 @@
 // ===== Biblioteca: cards, preview, view toggle =====
-import { S, save, withStatus, todayStr } from './state.js?v=20261212g';
-import { DB } from './firebase.js?v=20261212g';
-import { openModal, closeModal, toast, esc } from './ui.js?v=20261212g';
-import { I } from './icons.js?v=20261212g';
-import { songMeta, extractNotes, getTempo, abcSoPartitura } from './songs.js?v=20261212g';
-import { DIFF_LABEL } from './config.js?v=20261212g';
+import { S, save, withStatus, todayStr } from './state.js?v=20261212h';
+import { DB } from './firebase.js?v=20261212h';
+import { openModal, closeModal, toast, esc } from './ui.js?v=20261212h';
+import { I } from './icons.js?v=20261212h';
+import { songMeta, extractNotes, getTempo, abcSoPartitura } from './songs.js?v=20261212h';
+import { DIFF_LABEL } from './config.js?v=20261212h';
 
 export function musicasVisiveis(){
   const vis = new Set();

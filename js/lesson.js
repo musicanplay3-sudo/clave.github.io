@@ -1,12 +1,12 @@
 // ===== Lição: init, renderSheet, piano, evaluate =====
 // Depende de: state.js, songs.js, audio.js, ui.js, icons.js, config.js
 
-import { S, save, addXp, salvarProgressoMusica, todayStr, daysBetween, withStatus } from './state.js?v=20261212g';
-import { extractNotes, getTempo, abcSoPartitura } from './songs.js?v=20261212g';
-import { instNote, sfxWrong, sfxFanfare, sfxFail, startPlayback, stopPlayback, PB, MET, metStop, metStart } from './audio.js?v=20261212g';
-import { openModal, closeModal, toast, esc, confettiBurst } from './ui.js?v=20261212g';
-import { I, mascotSVG } from './icons.js?v=20261212g';
-import { DIFF_LABEL } from './config.js?v=20261212g';
+import { S, save, addXp, salvarProgressoMusica, todayStr, daysBetween, withStatus } from './state.js?v=20261212h';
+import { extractNotes, getTempo, abcSoPartitura } from './songs.js?v=20261212h';
+import { instNote, sfxWrong, sfxFanfare, sfxFail, startPlayback, stopPlayback, PB, MET, metStop, metStart } from './audio.js?v=20261212h';
+import { openModal, closeModal, toast, esc, confettiBurst } from './ui.js?v=20261212h';
+import { I, mascotSVG } from './icons.js?v=20261212h';
+import { DIFF_LABEL } from './config.js?v=20261212h';
 
 export let L = null;
 let hintTimer = 0;
@@ -350,6 +350,7 @@ export function finishLesson(){
   const d = todayStr();
   if(S.lastDay !== d){ const diff = S.lastDay ? daysBetween(S.lastDay, d) : 999; S.streak = diff === 1 ? S.streak + 1 : 1; S.lastDay = d; }
   if(window.salvarProgressoMusica) salvarProgressoMusica(L.song.id, stars, acc);
+  if(window.registrarUso) registrarUso(true);
   save();
   if(window.updateHUD) updateHUD();
   if(window.sfxFanfare) sfxFanfare();

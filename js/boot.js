@@ -1,19 +1,19 @@
 // ===== Boot — ponto de entrada =====
-import { S, save, touchToday, applyPlanClasses, effStreak, withStatus } from './state.js?v=20261212g';
-import { DB, dbLoad } from './firebase.js?v=20261212g';
-import { loadRemoteSongs } from './songs.js?v=20261212g';
-import { updateSoundBtn, metSetButton, updatePlayUI } from './audio.js?v=20261212g';
-import { injectIcons, mascotSVG, I } from './icons.js?v=20261212g';
-import { renderTrilha, renderSidebar, worldOf } from './trilha.js?v=20261212g';
-import { renderBiblioteca, abrirPreview } from './biblioteca.js?v=20261212g';
-import { renderVideos } from './videos.js?v=20261212g';
-import { renderTurmas } from './turmas.js?v=20261212g';
-import { renderLoja } from './loja.js?v=20261212g';
-import { route } from './router.js?v=20261212g';
-import { wire } from './wire.js?v=20261212g';
-import { openModal, closeModal, toast, esc } from './ui.js?v=20261212g';
-import { initLesson } from './lesson.js?v=20261212g';
-import { abrirModalConta, abrirModalPro, abrirLoginConta, abrirLoginTurma } from './auth.js?v=20261212g';
+import { S, save, touchToday, applyPlanClasses, effStreak, withStatus } from './state.js?v=20261212h';
+import { DB, dbLoad, registrarUso, carregarUso } from './firebase.js?v=20261212h';
+import { loadRemoteSongs } from './songs.js?v=20261212h';
+import { updateSoundBtn, metSetButton, updatePlayUI } from './audio.js?v=20261212h';
+import { injectIcons, mascotSVG, I } from './icons.js?v=20261212h';
+import { renderTrilha, renderSidebar, worldOf } from './trilha.js?v=20261212h';
+import { renderBiblioteca, abrirPreview } from './biblioteca.js?v=20261212h';
+import { renderVideos } from './videos.js?v=20261212h';
+import { renderTurmas } from './turmas.js?v=20261212h';
+import { renderLoja } from './loja.js?v=20261212h';
+import { route } from './router.js?v=20261212h';
+import { wire } from './wire.js?v=20261212h';
+import { openModal, closeModal, toast, esc } from './ui.js?v=20261212h';
+import { initLesson } from './lesson.js?v=20261212h';
+import { abrirModalConta, abrirModalPro, abrirLoginConta, abrirLoginTurma } from './auth.js?v=20261212h';
 
 // Silencia aviso de AudioContext
 (function(){
@@ -183,7 +183,7 @@ async function renderChangelog(host){
   if(!host) return;
   host.innerHTML = '<div style="color:var(--ink3);font-size:13px;font-weight:700">Carregando…</div>';
   try{
-    const { CHANGELOG_URL } = await import('./config.js?v=20261212g');
+    const { CHANGELOG_URL } = await import('./config.js?v=20261212h');
     const res = await fetch(CHANGELOG_URL, { cache: 'no-cache' });
     if(!res.ok) throw new Error('HTTP ' + res.status);
     const txt = await res.text();
@@ -295,7 +295,7 @@ async function boot(){
   }
 
   try { await loadRemoteSongs(); } catch(e) { console.warn('remote:', e); }
-  try { await dbLoad(); } catch(e) { console.warn('dbLoad:', e); }
+  try { await dbLoad(); await carregarUso(); registrarUso(false); setInterval(() => registrarUso(false), 5*60*1000); } catch(e) { console.warn('dbLoad:', e); }
 
   if(window.renderTrilha) window.renderTrilha();
   if(window.renderSidebar) window.renderSidebar();
