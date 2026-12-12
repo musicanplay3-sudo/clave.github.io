@@ -1,12 +1,12 @@
 // ===== Lição: init, renderSheet, piano, evaluate =====
 // Depende de: state.js, songs.js, audio.js, ui.js, icons.js, config.js
 
-import { S, save, addXp, salvarProgressoMusica, todayStr, daysBetween, withStatus } from './state.js?v=20261212l';
-import { extractNotes, getTempo, abcSoPartitura } from './songs.js?v=20261212l';
-import { instNote, sfxWrong, sfxFanfare, sfxFail, startPlayback, stopPlayback, PB, MET, metStop, metStart } from './audio.js?v=20261212l';
-import { openModal, closeModal, toast, esc, confettiBurst } from './ui.js?v=20261212l';
-import { I, mascotSVG } from './icons.js?v=20261212l';
-import { DIFF_LABEL } from './config.js?v=20261212l';
+import { S, save, addXp, salvarProgressoMusica, todayStr, daysBetween, withStatus } from './state.js?v=20261212m';
+import { extractNotes, getTempo, abcSoPartitura } from './songs.js?v=20261212m';
+import { instNote, sfxWrong, sfxFanfare, sfxFail, startPlayback, stopPlayback, PB, MET, metStop, metStart } from './audio.js?v=20261212m';
+import { openModal, closeModal, toast, esc, confettiBurst } from './ui.js?v=20261212m';
+import { I, mascotSVG } from './icons.js?v=20261212m';
+import { DIFF_LABEL } from './config.js?v=20261212m';
 
 export let L = null;
 let hintTimer = 0;

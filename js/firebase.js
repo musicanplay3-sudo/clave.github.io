@@ -108,7 +108,7 @@ export async function carregarUso(){
 }
 window.registrarUso = registrarUso;
 export function enviarPlanilha(dados){
-  import('./config.js?v=20261212l').then(m => {
+  import('./config.js?v=20261212m').then(m => {
     if(!m.PLANILHA_URL) return;
     fetch(m.PLANILHA_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(dados) }).catch(()=>{});
   }).catch(()=>{});
