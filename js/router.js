@@ -1,6 +1,6 @@
 // ===== Roteamento (hash) =====
-import { S, isPro } from './state.js?v=20261213a';
-import { toast } from './ui.js?v=20261213a';
+import { S, isPro } from './state.js?v=20261213b';
+import { toast } from './ui.js?v=20261213b';
 
 let currentView = 'trilha';
 

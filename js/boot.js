@@ -1,19 +1,19 @@
 // ===== Boot — ponto de entrada =====
-import { S, save, touchToday, applyPlanClasses, effStreak, withStatus } from './state.js?v=20261213a';
-import { DB, dbLoad, registrarUso, carregarUso } from './firebase.js?v=20261213a';
-import { loadRemoteSongs } from './songs.js?v=20261213a';
-import { updateSoundBtn, metSetButton, updatePlayUI } from './audio.js?v=20261213a';
-import { injectIcons, mascotSVG, I } from './icons.js?v=20261213a';
-import { renderTrilha, renderSidebar, worldOf } from './trilha.js?v=20261213a';
-import { renderBiblioteca, abrirPreview } from './biblioteca.js?v=20261213a';
-import { renderVideos } from './videos.js?v=20261213a';
-import { renderTurmas } from './turmas.js?v=20261213a';
-import { renderLoja } from './loja.js?v=20261213a';
-import { route } from './router.js?v=20261213a';
-import { wire } from './wire.js?v=20261213a';
-import { openModal, closeModal, toast, esc } from './ui.js?v=20261213a';
-import { initLesson } from './lesson.js?v=20261213a';
-import { abrirModalConta, abrirModalPro, abrirLoginConta, abrirLoginTurma } from './auth.js?v=20261213a';
+import { S, save, touchToday, applyPlanClasses, effStreak, withStatus } from './state.js?v=20261213b';
+import { DB, dbLoad, registrarUso, carregarUso } from './firebase.js?v=20261213b';
+import { loadRemoteSongs } from './songs.js?v=20261213b';
+import { updateSoundBtn, metSetButton, updatePlayUI } from './audio.js?v=20261213b';
+import { injectIcons, mascotSVG, I } from './icons.js?v=20261213b';
+import { renderTrilha, renderSidebar, worldOf } from './trilha.js?v=20261213b';
+import { renderBiblioteca, abrirPreview } from './biblioteca.js?v=20261213b';
+import { renderVideos } from './videos.js?v=20261213b';
+import { renderTurmas } from './turmas.js?v=20261213b';
+import { renderLoja } from './loja.js?v=20261213b';
+import { route } from './router.js?v=20261213b';
+import { wire } from './wire.js?v=20261213b';
+import { openModal, closeModal, toast, esc } from './ui.js?v=20261213b';
+import { initLesson } from './lesson.js?v=20261213b';
+import { abrirModalConta, abrirModalPro, abrirLoginConta, abrirLoginTurma } from './auth.js?v=20261213b';
 
 // Silencia aviso de AudioContext
 (function(){
@@ -183,7 +183,7 @@ async function renderChangelog(host){
   if(!host) return;
   host.innerHTML = '<div style="color:var(--ink3);font-size:13px;font-weight:700">Carregando…</div>';
   try{
-    const { CHANGELOG_URL } = await import('./config.js?v=20261213a');
+    const { CHANGELOG_URL } = await import('./config.js?v=20261213b');
     const res = await fetch(CHANGELOG_URL, { cache: 'no-cache' });
     if(!res.ok) throw new Error('HTTP ' + res.status);
     const txt = await res.text();
@@ -204,16 +204,16 @@ function abrirBoasVindas(){
     '<div class="mascot-wrap mascot">' + mascotSVG('welcome') + '</div>'
     + '<h3 class="modal-title">Bem-vindo ao Clave!</h3>'
     + '<p class="modal-sub">Aprenda música tocando. 🎹<br>Como você quer entrar?</p>'
+    + '<div style="margin-top:18px;text-align:left">'
+    +   '<div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--teal);margin-bottom:8px">🎬 Tutorial — como jogar</div>'
+    +   '<div style="position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000">'
+    +   '<iframe src="https://www.youtube-nocookie.com/embed/ihbWOKa1QWY" title="Tutorial do Clave" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'
+    + '</div>'
     + '<div class="modal-actions-col" style="margin-top:18px">'
     + '<button class="btn green big" id="bemEntrar">' + I.user + ' Entrar</button>'
     + '<button class="btn blue big" id="bemCriar">' + I.plus + ' Criar conta grátis</button>'
     + '<button class="btn blue big" id="bemTurma">' + I.trophy + ' Entrar com turma</button>'
     + '<button class="btn ghost" id="bemVisitante">Continuar como visitante</button>'
-    + '</div>'
-    + '<div style="margin-top:18px;text-align:left">'
-    +   '<div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--teal);margin-bottom:8px">🎬 Tutorial — como jogar</div>'
-    +   '<div style="position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000">'
-    +   '<iframe src="https://www.youtube-nocookie.com/embed/ihbWOKa1QWY" title="Tutorial do Clave" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'
     + '</div>'
     + '<div style="margin-top:22px;text-align:left">'
     +   '<div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--teal);margin-bottom:8px">📢 Atualizações recentes</div>'
