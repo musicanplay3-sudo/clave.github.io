@@ -1,7 +1,7 @@
 // ===== Formulário de comentários =====
-import { S } from './state.js?v=20261212n';
-import { toast } from './ui.js?v=20261212n';
-import { FB } from './firebase.js?v=20261212n';
+import { S } from './state.js?v=20261213a';
+import { toast } from './ui.js?v=20261213a';
+import { FB } from './firebase.js?v=20261213a';
 
 export async function enviarComentario(){
   const nome  = (document.getElementById('cmtNome').value  || '').trim();
